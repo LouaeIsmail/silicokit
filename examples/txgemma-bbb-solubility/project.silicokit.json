@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "proj_example_txgemma_tdc",
+  "name": "TxGemma 2B Predict TDC Benchmarks (BBB_Martins & Solubility_AqSolDB)",
+  "slug": "txgemma-bbb-solubility",
+  "description": "Official TxGemma 2B Predict TDC prompt-template reference workflow with RDKit SMILES canonicalization and explicit Health AI Developer Foundations license & HF token gating.",
+  "root_path": ".",
+  "tags": ["reference_example", "txgemma-2b-predict", "tdc", "gated_hai_def", "W3"],
+  "model_references": [
+    {
+      "adapter_id": "txgemma-2b-predict",
+      "upstream_repo_id": "google/txgemma-2b-predict",
+      "upstream_commit_sha": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+      "license_spdx": "LicenseRef-Health-AI-Developer-Foundations",
+      "license_gate": "hf_gated",
+      "weights_bundled": false
+    }
+  ],
+  "created_at": "2026-12-06T07:00:00.000Z",
+  "updated_at": "2026-12-06T07:00:00.000Z"
+}

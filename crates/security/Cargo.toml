@@ -1,0 +1,34 @@
+[package]
+name = "silicokit-security"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Secret storage (macOS Keychain / zeroized session-only), secret redaction, path containment, safe archive extraction, and Rust policy enforcement for SilicoKit."
+
+[dependencies]
+chrono.workspace = true
+flate2.workspace = true
+regex = "1.13"
+serde.workspace = true
+serde_json.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zeroize = "1.9"
+zip.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework.workspace = true
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+keyring.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+HEADER    PEPTIDE FRAGMENT                        06-DEC-26   DEMO
+TITLE     SYNTHETIC 6-RESIDUE BACKBONE COORDINATE SAMPLE FOR VIEWER TESTING ONLY
+REMARK   1 NOT AN ESM-2 STRUCTURE PREDICTION. SEPARATE PDB VIEWER SAMPLE.
+ATOM      1  N   MET A   1       0.000   0.000   0.000  1.00 10.00           N
+ATOM      2  CA  MET A   1       1.458   0.000   0.000  1.00 10.00           C
+ATOM      3  C   MET A   1       2.009   1.420   0.000  1.00 10.00           C
+ATOM      4  O   MET A   1       1.251   2.390   0.000  1.00 10.00           O
+ATOM      5  N   GLN A   2       3.332   1.512   0.000  1.00 11.00           N
+ATOM      6  CA  GLN A   2       4.000   2.808   0.000  1.00 11.00           C
+ATOM      7  C   GLN A   2       5.512   2.700   0.150  1.00 11.00           C
+ATOM      8  O   GLN A   2       6.100   1.650   0.400  1.00 11.00           O
+ATOM      9  N   ILE A   3       6.120   3.870   0.000  1.00 12.00           N
+ATOM     10  CA  ILE A   3       7.560   3.980   0.100  1.00 12.00           C
+ATOM     11  C   ILE A   3       8.100   5.350   0.450  1.00 12.00           C
+ATOM     12  O   ILE A   3       7.400   6.350   0.300  1.00 12.00           O
+ATOM     13  N   PHE A   4       9.380   5.380   0.820  1.00 13.00           N
+ATOM     14  CA  PHE A   4      10.050   6.620   1.180  1.00 13.00           C
+ATOM     15  C   PHE A   4      11.540   6.450   1.380  1.00 13.00           C
+ATOM     16  O   PHE A   4      12.080   5.360   1.550  1.00 13.00           O
+TER      17      PHE A   4
+END

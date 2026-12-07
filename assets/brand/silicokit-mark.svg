@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="SilicoKit mark">
+  <defs>
+    <linearGradient id="s-top" x1="20" y1="80" x2="144" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#288B7C"/>
+      <stop offset="52%" stop-color="#2F9484"/>
+      <stop offset="100%" stop-color="#1E7A6C"/>
+    </linearGradient>
+    <linearGradient id="s-hang" x1="126" y1="74" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E443C"/>
+      <stop offset="35%" stop-color="#1B6B5F"/>
+      <stop offset="100%" stop-color="#2B8E7F"/>
+    </linearGradient>
+    <linearGradient id="s-mid" x1="36" y1="106" x2="90" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#247F70"/>
+      <stop offset="16%" stop-color="#4EC1AB"/>
+      <stop offset="50%" stop-color="#62CDB8"/>
+      <stop offset="84%" stop-color="#46B8A3"/>
+      <stop offset="100%" stop-color="#1D7163"/>
+    </linearGradient>
+    <linearGradient id="s-bot" x1="18" y1="224" x2="106" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C7769"/>
+      <stop offset="52%" stop-color="#2F9484"/>
+      <stop offset="100%" stop-color="#238374"/>
+    </linearGradient>
+    <linearGradient id="k-arm" x1="115" y1="170" x2="238" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B3138"/>
+      <stop offset="50%" stop-color="#1F2328"/>
+      <stop offset="100%" stop-color="#191D22"/>
+    </linearGradient>
+    <linearGradient id="k-stem" x1="126" y1="158" x2="138" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1013"/>
+      <stop offset="30%" stop-color="#1A1F24"/>
+      <stop offset="100%" stop-color="#293038"/>
+    </linearGradient>
+    <linearGradient id="k-leg" x1="158" y1="138" x2="224" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14181C"/>
+      <stop offset="22%" stop-color="#3C444D"/>
+      <stop offset="68%" stop-color="#4C555F"/>
+      <stop offset="100%" stop-color="#3E464F"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <!-- Folded S ribbon -->
+    <path d="M 108.00 72.30 L 143.00 93.30 L 143.00 94.50 Q 143.00 95.30 142.34 95.75 L 108.00 118.80 Z" fill="url(#s-hang)"/>
+    <path d="M 21.00 118.80 L 55.50 98.80 L 106.00 130.80 L 106.00 133.30 L 72.50 153.30 L 21.00 120.50 Z" fill="url(#s-mid)"/>
+    <path d="M 21.00 87.50 Q 21.00 80.50 27.00 76.90 L 96.57 35.16 Q 103.00 31.30 109.43 35.16 L 137.43 51.96 Q 143.00 55.30 143.00 61.80 L 143.00 92.30 Q 143.00 95.30 140.43 93.76 L 107.29 73.87 Q 103.00 71.30 98.71 73.87 L 21.86 119.99 Q 21.00 120.50 21.00 119.50 Z" fill="url(#s-top)"/>
+    <path d="M 17.00 191.20 Q 17.00 184.70 22.57 181.36 L 103.00 133.10 Q 106.00 131.30 106.00 134.80 L 106.00 164.80 Q 106.00 171.30 100.43 174.64 L 17.69 224.29 Q 17.00 224.70 17.00 223.90 Z" fill="url(#s-bot)"/>
+    <!-- Folded K ribbon -->
+    <path d="M 115.00 173.30 L 148.00 146.30 L 148.00 197.50 Q 148.00 199.50 146.29 200.53 L 115.69 218.89 Q 115.00 219.30 115.00 218.50 Z" fill="url(#k-stem)"/>
+    <path d="M 145.00 149.50 L 170.00 130.50 L 238.29 198.79 Q 239.00 199.50 238.00 199.50 L 197.50 199.50 Q 195.00 199.50 193.23 197.73 Z" fill="url(#k-leg)"/>
+    <path d="M 115.00 145.80 Q 115.00 139.30 119.95 135.09 L 193.10 72.92 Q 195.00 71.30 197.50 71.30 L 238.50 71.30 Q 239.00 71.30 238.62 71.62 L 115.76 176.05 Q 115.00 176.70 115.00 175.70 Z" fill="url(#k-arm)"/>
+  </g>
+</svg>

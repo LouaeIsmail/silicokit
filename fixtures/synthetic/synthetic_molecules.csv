@@ -1,0 +1,5 @@
+id,smiles,label
+syn_caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O,1
+syn_aspirin,CC(=O)Oc1ccccc1C(=O)O,0
+syn_ibuprofen,CC(C)Cc1ccc(C(C)C(=O)O)cc1,1
+syn_acetaminophen,CC(=O)Nc1ccc(O)cc1,1

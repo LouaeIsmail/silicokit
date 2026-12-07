@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "proj_example_w2_blinded_validation",
+  "name": "W2 Independent Blinded Perturbation Validation Workflow",
+  "slug": "w2-blinded-perturbation-validation",
+  "description": "Professional blinded perturbation validation protocol demonstrating pre-committed fit/eval holdout splitting, delta-first Pearson/Spearman/RMSE/MAE/top-K DEG metrics, matched zero-change and training-split mean-delta baselines, leakage auditing, replicate-unit pseudoreplication guards, and executable scientific assertions.",
+  "root_path": ".",
+  "tags": ["reference_example", "W2", "blinded_validation", "M07", "M08"],
+  "created_at": "2026-12-06T07:00:00.000Z",
+  "updated_at": "2026-12-06T07:00:00.000Z"
+}

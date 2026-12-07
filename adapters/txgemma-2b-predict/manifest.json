@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "id": "txgemma-2b-predict",
+  "display_name": "TxGemma 2B Predict",
+  "adapter_version": "0.1.0",
+  "publisher": "Google Health AI Developer Foundations",
+  "upstream_repo_id": "google/txgemma-2b-predict",
+  "upstream_repo_url": "https://huggingface.co/google/txgemma-2b-predict",
+  "model_card_url": "https://huggingface.co/google/txgemma-2b-predict",
+  "license_spdx": "LicenseRef-Health-AI-Developer-Foundations",
+  "license_url": "https://developers.google.com/health-ai-developer-foundations/terms",
+  "license_gate": "hf_gated",
+  "usage_restrictions": [
+    "research_only",
+    "non_clinical",
+    "hai_def_terms_acceptance_required",
+    "hf_user_token_required"
+  ],
+  "execution_mode": "local_weights",
+  "trust_level": "builtin_verified",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["pytorch_mps", "pytorch_cpu"],
+  "revisions": [
+    {
+      "variant_id": "official-bf16",
+      "precision": "bfloat16",
+      "quantization_label": null,
+      "upstream_ref": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+      "env_lock_file": "workers/python/uv.lock",
+      "files": [
+        {
+          "relative_path": "config.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/config.json",
+          "byte_size": 818,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "config"
+        },
+        {
+          "relative_path": "generation_config.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/generation_config.json",
+          "byte_size": 168,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "config"
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/model.safetensors.index.json",
+          "byte_size": 24224,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "config"
+        },
+        {
+          "relative_path": "model-00001-of-00003.safetensors",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/model-00001-of-00003.safetensors",
+          "byte_size": 4992576136,
+          "sha256": null,
+          "is_safetensors": true,
+          "asset_group": "weights"
+        },
+        {
+          "relative_path": "model-00002-of-00003.safetensors",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/model-00002-of-00003.safetensors",
+          "byte_size": 4983443424,
+          "sha256": null,
+          "is_safetensors": true,
+          "asset_group": "weights"
+        },
+        {
+          "relative_path": "model-00003-of-00003.safetensors",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/model-00003-of-00003.safetensors",
+          "byte_size": 481381384,
+          "sha256": null,
+          "is_safetensors": true,
+          "asset_group": "weights"
+        },
+        {
+          "relative_path": "tdc_prompts.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/tdc_prompts.json",
+          "byte_size": 768023,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "reference_asset"
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/tokenizer.json",
+          "byte_size": 17525357,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "tokenizer.model",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/tokenizer.model",
+          "byte_size": 4241003,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/tokenizer_config.json",
+          "byte_size": 46379,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "download_url": "https://huggingface.co/google/txgemma-2b-predict/resolve/6b0eb81135ad9e73c9c18409c03e315a5a23a18f/special_tokens_map.json",
+          "byte_size": 636,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        }
+      ],
+      "optional_assets": [],
+      "memory_requirements": {
+        "pytorch_mps": {
+          "min_bytes": 5500000000,
+          "max_bytes": 8000000000,
+          "provenance": "estimated"
+        },
+        "pytorch_cpu": {
+          "min_bytes": 6000000000,
+          "max_bytes": 11000000000,
+          "provenance": "estimated"
+        }
+      },
+      "reference_examples": [
+        {
+          "example_id": "txgemma-bbb-solubility",
+          "title": "TxGemma 2B Predict TDC Tasks (BBB_Martins & Solubility_AqSolDB)",
+          "path": "examples/txgemma-bbb-solubility/project.silicokit.json"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "tdc_property_prediction",
+      "display_name": "TDC Therapeutic Property Prediction",
+      "description": "Runs official TxGemma 2B Predict TDC prompts (BBB_Martins binary permeability or Solubility_AqSolDB logS mol/L) on RDKit-validated canonical SMILES.",
+      "input_port_type": "MoleculeSmilesTable",
+      "output_port_types": ["ScalarPropertyPrediction"],
+      "output_units": "task_specific (BBB_Martins: binary_class; Solubility_AqSolDB: logS_mol_per_L)",
+      "parameters_json_schema": {
+        "type": "object",
+        "required": ["tdc_task", "smiles"],
+        "properties": {
+          "tdc_task": {
+            "type": "string",
+            "title": "TDC Benchmark Task",
+            "enum": ["BBB_Martins", "Solubility_AqSolDB"],
+            "default": "BBB_Martins"
+          },
+          "smiles": {
+            "type": "string",
+            "title": "Molecule SMILES"
+          },
+          "max_new_tokens": {
+            "type": "integer",
+            "title": "Max New Tokens",
+            "minimum": 2,
+            "maximum": 32,
+            "default": 8
+          }
+        }
+      },
+      "example_params": {
+        "tdc_task": "BBB_Martins",
+        "smiles": "CN1C(=O)CN=C(C2=CCCCC2)c2cc(Cl)ccc21",
+        "max_new_tokens": 8
+      }
+    }
+  ],
+  "limitations": [
+    "Gated under Health AI Developer Foundations Terms of Use; user must accept terms on Hugging Face and provide their own HF Read token.",
+    "Research-only benchmark predictions derived from TDC; never interpret outputs as clinical safety, toxicity, or therapeutic efficacy evidence.",
+    "Next-token text generation outputs are parsed deterministically without fabricating calibrated clinical probabilities."
+  ],
+  "validation_status": "blocked_gate"
+}

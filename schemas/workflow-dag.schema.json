@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/workflow-dag.schema.json",
+  "title": "SilicoKit Typed Workflow DAG Revision",
+  "description": "Typed, acyclic scientific workflow definition with semantic ports and canonical content hashing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "project_id",
+    "workflow_id",
+    "version_num",
+    "name",
+    "nodes",
+    "edges",
+    "canonical_hash",
+    "created_at"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+    "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+    "workflow_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+    "version_num": { "type": "integer", "minimum": 1 },
+    "parent_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "description": { "type": ["string", "null"] },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/WorkflowNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/WorkflowEdge" }
+    },
+    "canonical_hash": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+    "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+  },
+  "$defs": {
+    "SemanticPortType": {
+      "type": "string",
+      "enum": [
+        "AnnDataPerturbationMatrix",
+        "ProteinSequenceSet",
+        "MoleculeSmilesTable",
+        "GenomicIntervalSet",
+        "ResidualTokenRanking",
+        "ContinuousExpressionPrediction",
+        "EmbeddingMatrix",
+        "ScalarPropertyPrediction",
+        "EvaluationReport",
+        "AssertionResultSet",
+        "ExportBundle",
+        "GenericTable"
+      ]
+    },
+    "WorkflowPort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["port_id", "semantic_type"],
+      "properties": {
+        "port_id": { "type": "string", "minLength": 1 },
+        "semantic_type": { "$ref": "#/$defs/SemanticPortType" },
+        "required": { "type": "boolean" }
+      }
+    },
+    "WorkflowNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "kind", "label", "config", "input_ports", "output_ports", "position"],
+      "properties": {
+        "node_id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": [
+            "input",
+            "preparation",
+            "transform",
+            "adapter_inference",
+            "analysis",
+            "baseline",
+            "evaluation",
+            "assertion",
+            "export"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "adapter_id": { "type": ["string", "null"] },
+        "model_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "compute_target_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "config": { "type": "object" },
+        "input_ports": { "type": "array", "items": { "$ref": "#/$defs/WorkflowPort" } },
+        "output_ports": { "type": "array", "items": { "$ref": "#/$defs/WorkflowPort" } },
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" }
+          }
+        }
+      }
+    },
+    "WorkflowEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id", "source_node_id", "source_port_id", "target_node_id", "target_port_id"],
+      "properties": {
+        "edge_id": { "type": "string", "minLength": 1 },
+        "source_node_id": { "type": "string", "minLength": 1 },
+        "source_port_id": { "type": "string", "minLength": 1 },
+        "target_node_id": { "type": "string", "minLength": 1 },
+        "target_port_id": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

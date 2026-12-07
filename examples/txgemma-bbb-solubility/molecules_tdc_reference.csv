@@ -1,0 +1,5 @@
+compound,smiles,source_note
+diazepam_model_card_example,CN1C(=O)CN=C(C2=CCCCC2)c2cc(Cl)ccc21,Official google/txgemma-2b-predict model card BBB_Martins example
+caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O,Benign canonical reference small molecule
+aspirin,CC(=O)Oc1ccccc1C(=O)O,Benign canonical reference small molecule
+ibuprofen,CC(C)Cc1ccc(C(C)C(=O)O)cc1,Benign canonical reference small molecule

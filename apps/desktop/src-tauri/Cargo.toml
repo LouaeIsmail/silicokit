@@ -1,0 +1,52 @@
+[package]
+name = "silicokit-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Tauri 2 arm64 desktop shell for SilicoKit."
+
+[lib]
+name = "silicokit_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "silicokit-desktop"
+path = "src/main.rs"
+
+[features]
+default = []
+# Required for production .app/.dmg builds so Tauri 2 embeds `frontendDist` (`../dist`)
+# via `tauri://localhost` instead of trying to load `devUrl` (`http://127.0.0.1:1420`).
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+chrono.workspace = true
+dirs.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+silicokit-core.workspace = true
+silicokit-installer.workspace = true
+silicokit-security.workspace = true
+silicokit-workers.workspace = true
+tauri.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+schema_version: 1
+id: beats-mean-delta-baseline
+claim_text: >-
+  Model delta Pearson correlation on the pre-committed held-out evaluation split
+  exceeds the training-split mean-observed-delta baseline by at least 0.05.
+metric_ref: metrics/delta_pearson_r
+baseline_ref: baselines/mean_observed_delta/delta_pearson_r
+criterion_ast:
+  op: difference_gte
+  left:
+    kind: metric_ref
+    ref: metrics/delta_pearson_r
+  right:
+    kind: baseline_ref
+    ref: baselines/mean_observed_delta/delta_pearson_r
+  threshold: 0.05
+scope:
+  evaluation_split: heldout-v1
+  aggregation: per_condition_mean
+  min_denominator_n: 3
+rationale: >-
+  Practical improvement threshold above the non-trivial mean perturbation response
+  baseline on strictly disjoint held-out conditions. Computational criterion only;
+  not statistical proof or biological validation.

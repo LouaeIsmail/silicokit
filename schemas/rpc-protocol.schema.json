@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/rpc-protocol.schema.json",
+  "title": "SilicoKit Framed JSON-RPC 2.0 Worker Protocol",
+  "description": "Newline-delimited JSON-RPC 2.0 envelopes and all 11 canonical scientific worker methods.",
+  "oneOf": [
+    { "$ref": "#/$defs/JsonRpcRequest" },
+    { "$ref": "#/$defs/JsonRpcResponse" },
+    { "$ref": "#/$defs/JsonRpcStreamNotification" }
+  ],
+  "$defs": {
+    "RpcMethod": {
+      "type": "string",
+      "enum": [
+        "handshake",
+        "capabilities",
+        "preflight",
+        "install",
+        "validate",
+        "run",
+        "cancel",
+        "inspect",
+        "evaluate",
+        "export",
+        "health"
+      ]
+    },
+    "ProjectScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "project_root", "offline_mode"],
+      "properties": {
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "project_root": { "type": "string", "minLength": 1 },
+        "offline_mode": { "type": "boolean" }
+      }
+    },
+    "JsonRpcRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "protocol_version", "id", "method", "params"],
+      "properties": {
+        "jsonrpc": { "const": "2.0" },
+        "protocol_version": { "const": "1.0" },
+        "id": { "type": "string", "minLength": 1 },
+        "method": { "$ref": "#/$defs/RpcMethod" },
+        "project_scope": { "oneOf": [{ "$ref": "#/$defs/ProjectScope" }, { "type": "null" }] },
+        "params": { "type": "object" }
+      }
+    },
+    "JsonRpcErrorObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "integer" },
+        "message": { "type": "string", "minLength": 1 },
+        "data": { "oneOf": [{ "$ref": "common.schema.json#/$defs/StructuredError" }, { "type": "null" }] }
+      }
+    },
+    "JsonRpcResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "protocol_version", "id"],
+      "properties": {
+        "jsonrpc": { "const": "2.0" },
+        "protocol_version": { "const": "1.0" },
+        "id": { "type": "string", "minLength": 1 },
+        "result": {},
+        "error": { "$ref": "#/$defs/JsonRpcErrorObject" }
+      },
+      "oneOf": [
+        { "required": ["result"] },
+        { "required": ["error"] }
+      ]
+    },
+    "ArtifactRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_size", "kind", "media_type", "data_origin"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+        "byte_size": { "$ref": "common.schema.json#/$defs/ByteCount" },
+        "kind": { "type": "string", "minLength": 1 },
+        "media_type": { "type": "string", "minLength": 1 },
+        "data_origin": { "$ref": "common.schema.json#/$defs/DataOrigin" }
+      }
+    },
+    "JsonRpcStreamNotification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "protocol_version", "method", "params"],
+      "properties": {
+        "jsonrpc": { "const": "2.0" },
+        "protocol_version": { "const": "1.0" },
+        "method": { "const": "event" },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seq", "job_id", "phase", "timestamp"],
+          "properties": {
+            "seq": { "type": "integer", "minimum": 0 },
+            "job_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+            "phase": { "type": "string", "minLength": 1 },
+            "progress": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "message": { "type": ["string", "null"] },
+            "artifact_refs": { "type": "array", "items": { "$ref": "#/$defs/ArtifactRef" } },
+            "resource_sample": {
+              "type": ["object", "null"],
+              "properties": {
+                "rss_bytes": { "$ref": "common.schema.json#/$defs/ByteCount" },
+                "gpu_memory_bytes": { "type": ["integer", "null"], "minimum": 0 }
+              }
+            },
+            "timestamp": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+          }
+        }
+      }
+    }
+  }
+}

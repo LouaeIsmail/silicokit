@@ -1,0 +1,416 @@
+{
+  "dataset": {
+    "name": "AdamsonWeissman2016_GSM2406675_10X001.h5ad",
+    "source": "scPerturb Zenodo (DOI 10.5281/zenodo.13350497)",
+    "geo_accession": "GSM2406675",
+    "citation_doi": "10.1016/j.cell.2016.11.048",
+    "license": "CC-BY-4.0",
+    "byte_size": 34557246,
+    "sha256": "119e3c1cf7dede4e13f887b86f9bcd797a9dc29213ee57d36aa80012d93f1c1c",
+    "n_cells": 5768,
+    "n_genes": 35635,
+    "control_label": "62(mod)_pBA581",
+    "control_cells": 1769,
+    "fit_cell_counts": {
+      "BHLHE40": 553,
+      "CREB1": 506,
+      "EP300": 632,
+      "SNAI1": 562
+    },
+    "eval_cell_counts": {
+      "DDIT3": 477,
+      "SPI1": 696,
+      "ZNF326": 557
+    }
+  },
+  "blinded_commitment": {
+    "commitment_sha256": "ef529c8acff947ca2376105bcb7cd9dc6870ba88b27a44be48cf8dd025434f85",
+    "split_spec_sha256": "a3e5123ec3c3cbcd6471c6681f150fd842a0a24abcda3f537f133357e4503d0f",
+    "eval_config_sha256": "9c69d49ed971d3bc834d2ea95db7c5fd43805db14548b8ce67b51fbb0e939411",
+    "observed_digest_sha256": "58c8f7e9663f32470963d55e22a39b7ceb2ff5c920e4d86bdc6e5beafa0a4490",
+    "committed_at": "2026-12-06T13:18:23.558Z",
+    "split_id": "adamson2016-k562-heldout-v1"
+  },
+  "aligned_gene_count": 16463,
+  "k562_decoder_vocab_size": 18238,
+  "cellgemma_runs": {
+    "DDIT3": {
+      "backend_actual": "pytorch_mps",
+      "summary": {
+        "decoder_id": "k562",
+        "gene_count": 18238,
+        "parsed_up_count": 32,
+        "parsed_down_count": 32,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 4.918813
+      }
+    },
+    "SPI1": {
+      "backend_actual": "pytorch_mps",
+      "summary": {
+        "decoder_id": "k562",
+        "gene_count": 18238,
+        "parsed_up_count": 32,
+        "parsed_down_count": 32,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 4.918813
+      }
+    },
+    "ZNF326": {
+      "backend_actual": "pytorch_mps",
+      "summary": {
+        "decoder_id": "k562",
+        "gene_count": 18238,
+        "parsed_up_count": 32,
+        "parsed_down_count": 32,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 4.918813
+      }
+    }
+  },
+  "evaluation_summary": {
+    "training_exposure_status": "domain_overlap_possible",
+    "leakage_checks": {
+      "passed": true,
+      "fit_perturbation_count": 4,
+      "eval_perturbation_count": 3,
+      "perturbation_overlap": [],
+      "barcode_overlap_count": 0,
+      "barcode_overlap_sample": []
+    },
+    "p_values_suppressed": false,
+    "metrics": [
+      {
+        "metric_key": "metrics/delta_pearson_r",
+        "display_name": "Mean Per-Condition Delta Pearson r",
+        "value_num": -0.025374,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "pearson_r",
+        "formula": "mean_p pearsonr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "metrics/delta_spearman_rho",
+        "display_name": "Mean Per-Condition Delta Spearman rho",
+        "value_num": -0.019274,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "spearman_rho",
+        "formula": "mean_p spearmanr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "metrics/delta_rmse",
+        "display_name": "Mean Per-Condition Delta RMSE",
+        "value_num": 0.033138,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p sqrt(mean((pred_delta_p - obs_delta_p)^2))",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "metrics/delta_mae",
+        "display_name": "Mean Per-Condition Delta MAE",
+        "value_num": 0.016237,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p mean(|pred_delta_p - obs_delta_p|)",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      }
+    ],
+    "baseline_metrics": [
+      {
+        "metric_key": "baselines/zero_change/delta_pearson_r",
+        "display_name": "Mean Per-Condition Delta Pearson r",
+        "value_num": null,
+        "value_json": null,
+        "is_finite": false,
+        "unit": "pearson_r",
+        "formula": "mean_p pearsonr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 0,
+        "missing_n": 20946,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion.",
+          "nonfinite_or_zero_variance: metric is undefined (zero-variance, NaN, or empty denominator); propagates to inconclusive."
+        ]
+      },
+      {
+        "metric_key": "baselines/zero_change/delta_spearman_rho",
+        "display_name": "Mean Per-Condition Delta Spearman rho",
+        "value_num": null,
+        "value_json": null,
+        "is_finite": false,
+        "unit": "spearman_rho",
+        "formula": "mean_p spearmanr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 0,
+        "missing_n": 20946,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion.",
+          "nonfinite_or_zero_variance: metric is undefined (zero-variance, NaN, or empty denominator); propagates to inconclusive."
+        ]
+      },
+      {
+        "metric_key": "baselines/zero_change/delta_rmse",
+        "display_name": "Mean Per-Condition Delta RMSE",
+        "value_num": 0.018493,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p sqrt(mean((pred_delta_p - obs_delta_p)^2))",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "baselines/zero_change/delta_mae",
+        "display_name": "Mean Per-Condition Delta MAE",
+        "value_num": 0.008003,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p mean(|pred_delta_p - obs_delta_p|)",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "baselines/mean_observed_delta/delta_pearson_r",
+        "display_name": "Mean Per-Condition Delta Pearson r",
+        "value_num": 0.373275,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "pearson_r",
+        "formula": "mean_p pearsonr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "baselines/mean_observed_delta/delta_spearman_rho",
+        "display_name": "Mean Per-Condition Delta Spearman rho",
+        "value_num": 0.306343,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "spearman_rho",
+        "formula": "mean_p spearmanr(pred_delta_p, obs_delta_p)",
+        "library_name": "scipy",
+        "library_version": "1.18.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "baselines/mean_observed_delta/delta_rmse",
+        "display_name": "Mean Per-Condition Delta RMSE",
+        "value_num": 0.017867,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p sqrt(mean((pred_delta_p - obs_delta_p)^2))",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      },
+      {
+        "metric_key": "baselines/mean_observed_delta/delta_mae",
+        "display_name": "Mean Per-Condition Delta MAE",
+        "value_num": 0.007687,
+        "value_json": null,
+        "is_finite": true,
+        "unit": "log1p_delta",
+        "formula": "mean_p mean(|pred_delta_p - obs_delta_p|)",
+        "library_name": "scikit-learn",
+        "library_version": "1.9.1",
+        "split_id": "adamson2016-k562-heldout-v1",
+        "training_exposure": "domain_overlap_possible",
+        "gene_set_label": "aligned_16463_genes",
+        "normalization_state": "cp10k_log1p",
+        "denominator_n": 3,
+        "missing_n": 20943,
+        "replicate_unit": "condition",
+        "uncertainty": null,
+        "caveats": [
+          "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion."
+        ]
+      }
+    ],
+    "per_condition_table": [
+      {
+        "perturbation": "DDIT3",
+        "eval_cells": 477,
+        "model_delta_pearson_r": -0.08777723967577106,
+        "mean_baseline_delta_pearson_r": 0.46048686456978405,
+        "model_delta_rmse": 0.031027623531260463,
+        "zero_baseline_delta_rmse": 0.013520474196814666,
+        "mean_baseline_delta_rmse": 0.01287141116143805,
+        "top50_deg_direction_acc": 0.36,
+        "top50_deg_pearson_r": -0.34210767298022937,
+        "secondary_abs_pearson_r": 0.9971047303058457
+      },
+      {
+        "perturbation": "SPI1",
+        "eval_cells": 696,
+        "model_delta_pearson_r": 0.10689365458374578,
+        "mean_baseline_delta_pearson_r": 0.31987298351325805,
+        "model_delta_rmse": 0.03527967808766846,
+        "zero_baseline_delta_rmse": 0.025854908970999776,
+        "mean_baseline_delta_rmse": 0.024613456199994742,
+        "top50_deg_direction_acc": 0.54,
+        "top50_deg_pearson_r": 0.2343105921393382,
+        "secondary_abs_pearson_r": 0.9961602694849185
+      },
+      {
+        "perturbation": "ZNF326",
+        "eval_cells": 557,
+        "model_delta_pearson_r": -0.09523716521695506,
+        "mean_baseline_delta_pearson_r": 0.339466439823483,
+        "model_delta_rmse": 0.03310802071547196,
+        "zero_baseline_delta_rmse": 0.01610263303721025,
+        "mean_baseline_delta_rmse": 0.016114945835892798,
+        "top50_deg_direction_acc": 0.28,
+        "top50_deg_pearson_r": -0.46656703741670047,
+        "secondary_abs_pearson_r": 0.9966781256242316
+      }
+    ],
+    "caveats": [
+      "domain_overlap_possible: dataset domain 'k562_adamson2016' matches a pretrained CellGemma decoder domain without cryptographic proof of holdout exclusion.",
+      "partial_gene_overlap: evaluated on 16463 aligned genes (missing 19168 observed genes from predictions, 1775 predicted genes from observations).",
+      "research_only: computational benchmark performance does not establish clinical validity or therapeutic efficacy."
+    ]
+  },
+  "assertions": {
+    "finiteness_check": {
+      "status": "criterion_met",
+      "caveats": [
+        "Computational criterion evaluated within declared split and tolerance; not statistical proof or biological validation."
+      ],
+      "evaluated_at": "2026-12-06T13:19:34.384Z"
+    },
+    "beats_mean_delta_baseline_by_0_05": {
+      "status": "criterion_not_met",
+      "caveats": [
+        "Computational criterion evaluated within declared split and tolerance; not statistical proof or biological validation."
+      ],
+      "evaluated_at": "2026-12-06T13:19:34.384Z"
+    }
+  },
+  "exports": {
+    "markdown_sha256": "da682498d7dee866ccc20b6ab1a1fe6ce30bede3e40f6051668c4f92e2b4e621",
+    "svg_sha256": "caa14dfaebde398202650b8869fbab8e38e84f236b3c980ec50d34320dc8adee"
+  }
+}

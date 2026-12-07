@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "example-plugin-kmer",
+  "display_name": "K-mer & Biophysics Sequence Profiler (Plugin SDK Example)",
+  "adapter_version": "0.1.0",
+  "publisher": "SilicoKit Plugin SDK Example Contributors",
+  "upstream_repo_id": null,
+  "upstream_repo_url": "https://github.com/LouaeIsmail/silicokit",
+  "model_card_url": "https://github.com/LouaeIsmail/silicokit/tree/main/adapters/example-plugin-kmer",
+  "license_spdx": "MIT",
+  "license_url": "https://opensource.org/licenses/MIT",
+  "license_gate": "open",
+  "usage_restrictions": ["research_only", "deterministic_sequence_summary_only"],
+  "execution_mode": "local_weights",
+  "trust_level": "local_dev_approved",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["pytorch_cpu"],
+  "revisions": [
+    {
+      "variant_id": "deterministic-v1",
+      "precision": "float32",
+      "quantization_label": null,
+      "upstream_ref": "local-deterministic-v1",
+      "env_lock_file": "workers/python/uv.lock",
+      "files": [],
+      "optional_assets": [],
+      "memory_requirements": {
+        "pytorch_cpu": {
+          "min_bytes": 50000000,
+          "max_bytes": 150000000,
+          "provenance": "measured_m1_max"
+        }
+      },
+      "reference_examples": [
+        {
+          "example_id": "esm2-ubiquitin-insulin",
+          "title": "Protein Reference Sequences (Plugin SDK K-mer & Biophysics Profile)",
+          "path": "examples/esm2-ubiquitin-insulin/project.silicokit.json"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "sequence_kmer_profile",
+      "display_name": "Deterministic K-mer & Physicochemical Sequence Profile",
+      "description": "Reference third-party Plugin SDK adapter computing normalized k-mer frequency vectors and Biopython ProtParam physicochemical descriptors (molecular weight, aromaticity, isoelectric point, GRAVY hydropathy).",
+      "input_port_type": "ProteinSequenceSet",
+      "output_port_types": ["EmbeddingMatrix", "EvaluationReport"],
+      "output_units": "normalized_kmer_frequency_and_biophysics",
+      "parameters_json_schema": {
+        "type": "object",
+        "properties": {
+          "k": {
+            "type": "integer",
+            "title": "K-mer Length",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 2
+          }
+        }
+      },
+      "example_params": {
+        "k": 2
+      }
+    }
+  ],
+  "limitations": [
+    "Deterministic sequence-composition profiler implemented to demonstrate SilicoKit's Plugin SDK end-to-end.",
+    "Computes k-mer spectra and Biopython ProtParam summaries; does NOT predict 3D structure or biological function."
+  ],
+  "validation_status": "reference_parity_verified"
+}

@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/core-entities.schema.json",
+  "title": "SilicoKit Core Domain Entities (18 Canonical Entities)",
+  "description": "Versioned JSON Schema covering all 18 canonical entities defined in ARCHITECTURE.md and docs/contracts-spec.md.",
+  "oneOf": [
+    { "$ref": "#/$defs/Project" },
+    { "$ref": "#/$defs/Dataset" },
+    { "$ref": "#/$defs/DatasetRevision" },
+    { "$ref": "#/$defs/AdapterManifest" },
+    { "$ref": "#/$defs/ModelRevision" },
+    { "$ref": "#/$defs/EnvironmentLock" },
+    { "$ref": "#/$defs/ComputeTarget" },
+    { "$ref": "#/$defs/WorkflowRevision" },
+    { "$ref": "#/$defs/Run" },
+    { "$ref": "#/$defs/Artifact" },
+    { "$ref": "#/$defs/MetricRecord" },
+    { "$ref": "#/$defs/AssertionRevision" },
+    { "$ref": "#/$defs/AssertionEvaluation" },
+    { "$ref": "#/$defs/EvidenceEdge" },
+    { "$ref": "#/$defs/AgentSession" },
+    { "$ref": "#/$defs/ToolInvocation" },
+    { "$ref": "#/$defs/Approval" },
+    { "$ref": "#/$defs/Citation" }
+  ],
+  "$defs": {
+    "TransformStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "params", "library_name", "library_version", "executed_at"],
+      "properties": {
+        "op": { "type": "string", "minLength": 1 },
+        "params": { "type": "object" },
+        "library_name": { "type": "string", "minLength": 1 },
+        "library_version": { "type": "string", "minLength": 1 },
+        "executed_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AdapterTaskSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "display_name", "description", "input_port_type", "output_port_types", "parameters_json_schema", "example_params"],
+      "properties": {
+        "task_id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "input_port_type": { "type": "string", "minLength": 1 },
+        "output_port_types": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "output_units": { "type": ["string", "null"] },
+        "parameters_json_schema": { "type": "object" },
+        "example_params": { "type": "object" }
+      }
+    },
+    "ModelArtifactFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relative_path", "download_url", "is_safetensors", "asset_group"],
+      "properties": {
+        "relative_path": { "$ref": "common.schema.json#/$defs/RelativePath" },
+        "download_url": { "type": "string", "format": "uri" },
+        "byte_size": { "type": ["integer", "null"], "minimum": 0 },
+        "sha256": { "oneOf": [{ "$ref": "common.schema.json#/$defs/Sha256Hex" }, { "type": "null" }] },
+        "is_safetensors": { "type": "boolean" },
+        "asset_group": { "enum": ["weights", "tokenizer", "config", "decoder", "reference_asset"] },
+        "decoder_name": { "type": ["string", "null"] }
+      }
+    },
+    "Project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "name", "slug", "description", "root_path", "tags", "created_at", "updated_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,127}$" },
+        "description": { "type": "string" },
+        "root_path": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "default_compute_target_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "updated_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "archived_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "Dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "name", "source_kind", "license", "redistribution_allowed", "data_origin", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": ["string", "null"] },
+        "source_kind": { "enum": ["local_import", "geo", "cellxgene", "arc_vca", "scperturb", "biomcp", "official_example", "synthetic_fixture"] },
+        "accession": { "type": ["string", "null"] },
+        "license": { "type": "string", "minLength": 1 },
+        "redistribution_allowed": { "type": "boolean" },
+        "source_url": { "type": ["string", "null"] },
+        "citation_doi": { "type": ["string", "null"] },
+        "data_origin": { "$ref": "common.schema.json#/$defs/DataOrigin" },
+        "organism": { "type": ["string", "null"] },
+        "assay": { "type": ["string", "null"] },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "DatasetRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "dataset_id", "version_num", "format", "artifact_id", "row_count", "col_count", "is_sparse", "normalization_state", "transform_recipe", "metadata_summary", "checksum_sha256", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "dataset_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "parent_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "version_num": { "type": "integer", "minimum": 1 },
+        "format": { "enum": ["h5ad", "parquet", "csv", "tsv", "fasta", "json", "pdb", "mmcif"] },
+        "artifact_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "row_count": { "type": "integer", "minimum": 0 },
+        "col_count": { "type": "integer", "minimum": 0 },
+        "is_sparse": { "type": "boolean" },
+        "feature_namespace": { "type": ["string", "null"], "enum": ["hgnc_symbol", "ensembl_gene_id", "entrez_id", "iupac_amino_acid", "smiles", "genomic_interval", "unknown", null] },
+        "normalization_state": { "enum": ["raw_counts", "cp10k_log1p", "zscore", "other_normalized", "not_applicable", "unknown"] },
+        "replicate_unit": { "type": ["string", "null"], "enum": ["well", "donor", "batch", "condition", "cell_only_pseudoreplicate", "none", null] },
+        "transform_recipe": { "type": "array", "items": { "$ref": "#/$defs/TransformStep" } },
+        "missing_fraction": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "metadata_summary": { "type": "object" },
+        "checksum_sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AdapterManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "display_name", "adapter_version", "publisher", "upstream_repo_url", "model_card_url", "license_spdx", "license_url", "license_gate", "usage_restrictions", "execution_mode", "trust_level", "supported_platforms", "supported_backends", "tasks", "limitations", "validation_status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "display_name": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "upstream_repo_url": { "type": "string", "format": "uri" },
+        "model_card_url": { "type": "string", "format": "uri" },
+        "license_spdx": { "type": "string", "minLength": 1 },
+        "license_url": { "type": "string", "format": "uri" },
+        "license_gate": { "$ref": "common.schema.json#/$defs/LicenseGate" },
+        "usage_restrictions": { "type": "array", "items": { "type": "string" } },
+        "execution_mode": { "$ref": "common.schema.json#/$defs/ExecutionMode" },
+        "trust_level": { "enum": ["builtin_verified", "signed_plugin", "local_dev_approved"] },
+        "supported_platforms": { "type": "array", "items": { "enum": ["macos-arm64", "linux-x86_64", "linux-arm64"] }, "minItems": 1 },
+        "supported_backends": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/ComputeBackend" }, "minItems": 1 },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/AdapterTaskSchema" }, "minItems": 1 },
+        "limitations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "validation_status": { "$ref": "common.schema.json#/$defs/ValidationStatus" }
+      }
+    },
+    "ModelRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "adapter_id", "variant_id", "precision", "upstream_repo_id", "upstream_commit_sha", "resolved_at", "files", "optional_assets", "estimated_peak_memory_bytes_by_backend", "install_state", "validation_status"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "variant_id": { "type": "string", "minLength": 1 },
+        "precision": { "$ref": "common.schema.json#/$defs/PrecisionDtype" },
+        "quantization_label": { "type": ["string", "null"] },
+        "upstream_repo_id": { "type": "string" },
+        "upstream_commit_sha": { "type": "string", "minLength": 7, "maxLength": 64 },
+        "resolved_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/ModelArtifactFile" } },
+        "optional_assets": { "type": "array", "items": { "$ref": "#/$defs/ModelArtifactFile" } },
+        "total_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "runtime_download_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "installed_disk_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "temp_peak_disk_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "estimated_peak_memory_bytes_by_backend": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["min_bytes", "max_bytes", "provenance"],
+            "properties": {
+              "min_bytes": { "$ref": "common.schema.json#/$defs/ByteCount" },
+              "max_bytes": { "$ref": "common.schema.json#/$defs/ByteCount" },
+              "provenance": { "enum": ["measured_m1_max", "upstream_doc", "estimated"] }
+            }
+          }
+        },
+        "env_lock_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "install_state": { "enum": ["not_installed", "downloading", "verifying", "installing_env", "smoke_testing", "ready", "partial", "corrupted", "failed"] },
+        "smoke_test_run_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "validation_status": { "$ref": "common.schema.json#/$defs/ValidationStatus" },
+        "installed_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "EnvironmentLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "name", "python_version", "platform_triple", "uv_lock_sha256", "lockfile_relative_path", "packages", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "name": { "type": "string", "minLength": 1 },
+        "python_version": { "type": "string", "minLength": 1 },
+        "platform_triple": { "type": "string", "minLength": 1 },
+        "uv_lock_sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+        "lockfile_relative_path": { "$ref": "common.schema.json#/$defs/RelativePath" },
+        "venv_path": { "type": ["string", "null"] },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "license": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "ComputeTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "name", "kind", "backend", "max_concurrent_heavy_jobs", "device_label", "requires_network", "data_destination_label"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["local_apple_silicon", "remote_ssh_worker", "remote_mtls_worker", "hosted_api"] },
+        "backend": { "$ref": "common.schema.json#/$defs/ComputeBackend" },
+        "host": { "type": ["string", "null"] },
+        "port": { "type": ["integer", "null"], "minimum": 1, "maximum": 65535 },
+        "max_concurrent_heavy_jobs": { "type": "integer", "minimum": 1 },
+        "available_memory_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "device_label": { "type": "string", "minLength": 1 },
+        "requires_network": { "type": "boolean" },
+        "data_destination_label": { "type": "string", "minLength": 1 },
+        "verified_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "WorkflowRevision": {
+      "$ref": "workflow-dag.schema.json"
+    },
+    "Run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "adapter_id", "compute_target_id", "task_id", "origin_kind", "status", "params", "is_stochastic", "precision", "backend_requested", "cache_key", "input_digests", "output_digests", "dependency_versions", "device_info", "timings_ms", "resource_usage", "preflight_overrides"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "workflow_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "node_id": { "type": ["string", "null"] },
+        "parent_run_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "model_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "decoder_id": { "type": ["string", "null"] },
+        "env_lock_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "compute_target_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "task_id": { "type": "string", "minLength": 1 },
+        "origin_kind": { "$ref": "common.schema.json#/$defs/RunOrigin" },
+        "agent_session_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "status": { "$ref": "common.schema.json#/$defs/RunStatus" },
+        "params": { "type": "object" },
+        "seed": { "type": ["integer", "null"] },
+        "is_stochastic": { "type": "boolean" },
+        "precision": { "$ref": "common.schema.json#/$defs/PrecisionDtype" },
+        "backend_requested": { "$ref": "common.schema.json#/$defs/ComputeBackend" },
+        "backend_actual": { "oneOf": [{ "$ref": "common.schema.json#/$defs/ComputeBackend" }, { "type": "null" }] },
+        "backend_fallback_reason": { "type": ["string", "null"] },
+        "cache_key": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+        "cache_hit_from_run_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "input_digests": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/Sha256Hex" } },
+        "output_digests": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/Sha256Hex" } },
+        "dependency_versions": { "type": "object", "additionalProperties": { "type": "string" } },
+        "device_info": {
+          "type": "object",
+          "required": ["os", "arch", "cpu"],
+          "properties": {
+            "os": { "type": "string" },
+            "arch": { "type": "string" },
+            "cpu": { "type": "string" },
+            "unified_memory_bytes": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "timings_ms": {
+          "type": "object",
+          "properties": {
+            "queue": { "type": ["number", "null"], "minimum": 0 },
+            "prepare": { "type": ["number", "null"], "minimum": 0 },
+            "inference": { "type": ["number", "null"], "minimum": 0 },
+            "decode": { "type": ["number", "null"], "minimum": 0 },
+            "total": { "type": ["number", "null"], "minimum": 0 }
+          }
+        },
+        "resource_usage": {
+          "type": "object",
+          "properties": {
+            "peak_rss_bytes": { "type": ["integer", "null"], "minimum": 0 },
+            "peak_gpu_memory_bytes": { "type": ["integer", "null"], "minimum": 0 },
+            "peak_temp_disk_bytes": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "preflight_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "justification", "approved_at"],
+            "properties": {
+              "rule_id": { "type": "string" },
+              "justification": { "type": "string", "minLength": 1 },
+              "approved_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+            }
+          }
+        },
+        "exit_code": { "type": ["integer", "null"] },
+        "stderr_excerpt": { "type": ["string", "null"], "maxLength": 16384 },
+        "error": { "oneOf": [{ "$ref": "common.schema.json#/$defs/StructuredError" }, { "type": "null" }] },
+        "started_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] },
+        "finished_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] },
+        "immutable_sealed_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "kind", "media_type", "data_origin", "relative_path", "cas_sha256", "byte_size", "metadata", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "run_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "dataset_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "kind": {
+          "enum": [
+            "dataset_raw", "dataset_derived", "residual_tokens", "continuous_expression",
+            "log_fold_change", "embeddings", "property_predictions", "genomic_tracks",
+            "evaluation_table", "plot_svg", "plot_png", "report_markdown", "report_html",
+            "report_pdf", "bundle_archive", "notebook", "structure_pdb"
+          ]
+        },
+        "media_type": { "type": "string", "minLength": 1 },
+        "data_origin": { "$ref": "common.schema.json#/$defs/DataOrigin" },
+        "relative_path": { "$ref": "common.schema.json#/$defs/RelativePath" },
+        "cas_sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+        "byte_size": { "$ref": "common.schema.json#/$defs/ByteCount" },
+        "metadata": { "type": "object" },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "MetricRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "run_id", "metric_key", "display_name", "is_finite", "unit", "formula", "library_name", "library_version", "training_exposure", "denominator_n", "missing_n", "replicate_unit", "caveats", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "run_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "metric_key": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "value_num": { "type": ["number", "null"] },
+        "value_json": {},
+        "is_finite": { "type": "boolean" },
+        "unit": { "type": "string", "minLength": 1 },
+        "formula": { "type": "string", "minLength": 1 },
+        "library_name": { "type": "string", "minLength": 1 },
+        "library_version": { "type": "string", "minLength": 1 },
+        "split_id": { "type": ["string", "null"] },
+        "training_exposure": { "$ref": "common.schema.json#/$defs/TrainingExposureStatus" },
+        "gene_set_label": { "type": ["string", "null"] },
+        "normalization_state": { "type": ["string", "null"] },
+        "denominator_n": { "type": "integer", "minimum": 0 },
+        "missing_n": { "type": "integer", "minimum": 0 },
+        "replicate_unit": { "type": "string", "minLength": 1 },
+        "uncertainty": {
+          "type": ["object", "null"],
+          "required": ["method", "ci_low", "ci_high", "level"],
+          "properties": {
+            "method": { "type": "string" },
+            "ci_low": { "type": "number" },
+            "ci_high": { "type": "number" },
+            "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+          }
+        },
+        "caveats": { "type": "array", "items": { "type": "string" } },
+        "artifact_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AssertionRevision": {
+      "$ref": "assertion-ast.schema.json#/$defs/AssertionRevision"
+    },
+    "AssertionEvaluation": {
+      "$ref": "assertion-ast.schema.json#/$defs/AssertionEvaluation"
+    },
+    "EvidenceEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "source_kind", "source_id", "target_kind", "target_id", "edge_type", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "source_kind": { "enum": ["dataset_revision", "model_revision", "run", "artifact", "metric_record", "assertion_revision", "citation"] },
+        "source_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "target_kind": { "enum": ["dataset_revision", "run", "artifact", "metric_record", "assertion_revision", "assertion_evaluation"] },
+        "target_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "edge_type": { "enum": ["input_to", "produced", "evaluated_by", "baseline_for", "invalidates", "cites", "derived_from"] },
+        "metadata": { "type": ["object", "null"] },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AgentSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "provider_id", "transport_kind", "model_id", "mode", "title", "status", "capabilities", "created_at", "updated_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "provider_id": { "enum": ["openai_api", "anthropic_api", "gemini_api", "local_openai_compat", "codex_cli", "claude_code_cli", "gemini_cli"] },
+        "transport_kind": { "enum": ["direct_http_sse", "cli_json_rpc", "cli_ndjson"] },
+        "model_id": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["plan", "ask", "agent"] },
+        "title": { "type": "string", "minLength": 1 },
+        "external_thread_id": { "type": ["string", "null"] },
+        "status": { "enum": ["idle", "streaming", "awaiting_approval", "error", "closed"] },
+        "capabilities": {
+          "type": "object",
+          "required": ["tools", "vision", "streaming", "resume", "reasoning_config"],
+          "properties": {
+            "tools": { "type": "boolean" },
+            "vision": { "type": "boolean" },
+            "streaming": { "type": "boolean" },
+            "resume": { "type": "boolean" },
+            "reasoning_config": { "type": "boolean" },
+            "context_window_tokens": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "updated_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "ToolInvocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "session_id", "tool_name", "server_id", "risk_level", "args_redacted", "status", "artifact_refs", "started_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "session_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "tool_name": { "type": "string", "minLength": 1 },
+        "server_id": { "type": "string", "minLength": 1 },
+        "risk_level": { "$ref": "common.schema.json#/$defs/RiskLevel" },
+        "args_redacted": { "type": "object" },
+        "approval_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "status": { "enum": ["pending_approval", "running", "completed", "denied", "failed", "cancelled"] },
+        "result_summary": { "type": ["object", "null"] },
+        "artifact_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/EntityId" } },
+        "started_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "finished_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "Approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "subject_kind", "subject_id", "action_kind", "risk_level", "payload_preview", "decision", "decided_by", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "subject_kind": { "enum": ["tool_invocation", "network_egress", "preflight_override", "plugin_install", "remote_upload", "computer_use", "pickle_override"] },
+        "subject_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "action_kind": { "type": "string", "minLength": 1 },
+        "risk_level": { "$ref": "common.schema.json#/$defs/RiskLevel" },
+        "payload_preview": { "type": "object" },
+        "decision": { "$ref": "common.schema.json#/$defs/ApprovalDecision" },
+        "justification": { "type": ["string", "null"] },
+        "decided_by": { "const": "user" },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "decided_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] },
+        "expires_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] }
+      }
+    },
+    "Citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "title", "authors", "source_api", "retrieved_at", "linked_entity_ids"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "doi": { "type": ["string", "null"] },
+        "pmid": { "type": ["string", "null"] },
+        "arxiv_id": { "type": ["string", "null"] },
+        "title": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "venue": { "type": ["string", "null"] },
+        "year": { "type": ["integer", "null"], "minimum": 1800, "maximum": 2100 },
+        "url": { "type": ["string", "null"] },
+        "source_api": { "enum": ["pubmed", "europe_pmc", "crossref", "semantic_scholar", "biomcp", "manual"] },
+        "retrieved_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "license": { "type": ["string", "null"] },
+        "local_artifact_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "notes": { "type": ["string", "null"] },
+        "linked_entity_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/EntityId" } }
+      }
+    }
+  }
+}

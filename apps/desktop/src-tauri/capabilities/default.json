@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "default",
+  "description": "Minimal scoped capability for SilicoKit main window — no unrestricted shell or filesystem permissions.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

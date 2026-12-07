@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="SilicoKit macOS App Icon">
+  <defs>
+    <!-- Squircle graphite surface lighting matching brand board -->
+    <linearGradient id="bg-base" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#323940"/>
+      <stop offset="28%" stop-color="#252B31"/>
+      <stop offset="70%" stop-color="#1C2126"/>
+      <stop offset="100%" stop-color="#14181B"/>
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="38%" cy="22%" r="72%" fx="38%" fy="22%">
+      <stop offset="0%" stop-color="#4A5660" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#22282D" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1013" stop-opacity="0.30"/>
+    </radialGradient>
+    <radialGradient id="bg-teal-ambient" cx="35%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#2F9484" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2F9484" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim-light" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="16%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="84%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.34"/>
+    </linearGradient>
+    <clipPath id="squircle-clip">
+      <path d="M 330.72 100.00 L 693.28 100.00 C 853.14 100.00 924.00 170.86 924.00 330.72 L 924.00 693.28 C 924.00 853.14 853.14 924.00 693.28 924.00 L 330.72 924.00 C 170.86 924.00 100.00 853.14 100.00 693.28 L 100.00 330.72 C 100.00 170.86 170.86 100.00 330.72 100.00 Z"/>
+    </clipPath>
+    <linearGradient id="ai-s-top" x1="20" y1="80" x2="144" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6FE5C5"/>
+      <stop offset="52%" stop-color="#48C9A9"/>
+      <stop offset="100%" stop-color="#2FA08A"/>
+    </linearGradient>
+    <linearGradient id="ai-s-hang" x1="126" y1="74" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#125247"/>
+      <stop offset="34%" stop-color="#39B094"/>
+      <stop offset="100%" stop-color="#7AE8C9"/>
+    </linearGradient>
+    <linearGradient id="ai-s-mid" x1="36" y1="106" x2="90" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#58CAAE"/>
+      <stop offset="18%" stop-color="#9EF3DC"/>
+      <stop offset="50%" stop-color="#B9F9E7"/>
+      <stop offset="82%" stop-color="#8AEBCE"/>
+      <stop offset="100%" stop-color="#4DBFA3"/>
+    </linearGradient>
+    <linearGradient id="ai-s-bot" x1="18" y1="224" x2="106" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#289A84"/>
+      <stop offset="52%" stop-color="#45C4A5"/>
+      <stop offset="100%" stop-color="#5BD9B8"/>
+    </linearGradient>
+    <linearGradient id="ai-k-arm" x1="115" y1="170" x2="238" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF1F4"/>
+      <stop offset="46%" stop-color="#FAFBFD"/>
+      <stop offset="100%" stop-color="#E5E9EE"/>
+    </linearGradient>
+    <linearGradient id="ai-k-stem" x1="126" y1="158" x2="138" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C858F"/>
+      <stop offset="28%" stop-color="#CFD5DC"/>
+      <stop offset="100%" stop-color="#EAECEF"/>
+    </linearGradient>
+    <linearGradient id="ai-k-leg" x1="158" y1="138" x2="224" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7A838D"/>
+      <stop offset="20%" stop-color="#D4DAE0"/>
+      <stop offset="68%" stop-color="#E8ECEF"/>
+      <stop offset="100%" stop-color="#EFF2F5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle body (clean transparent outer margin per macOS HIG) -->
+  <g clip-path="url(#squircle-clip)">
+    <path d="M 330.72 100.00 L 693.28 100.00 C 853.14 100.00 924.00 170.86 924.00 330.72 L 924.00 693.28 C 924.00 853.14 853.14 924.00 693.28 924.00 L 330.72 924.00 C 170.86 924.00 100.00 853.14 100.00 693.28 L 100.00 330.72 C 100.00 170.86 170.86 100.00 330.72 100.00 Z" fill="url(#bg-base)"/>
+    <path d="M 330.72 100.00 L 693.28 100.00 C 853.14 100.00 924.00 170.86 924.00 330.72 L 924.00 693.28 C 924.00 853.14 853.14 924.00 693.28 924.00 L 330.72 924.00 C 170.86 924.00 100.00 853.14 100.00 693.28 L 100.00 330.72 C 100.00 170.86 170.86 100.00 330.72 100.00 Z" fill="url(#bg-glow)"/>
+    <path d="M 330.72 100.00 L 693.28 100.00 C 853.14 100.00 924.00 170.86 924.00 330.72 L 924.00 693.28 C 924.00 853.14 853.14 924.00 693.28 924.00 L 330.72 924.00 C 170.86 924.00 100.00 853.14 100.00 693.28 L 100.00 330.72 C 100.00 170.86 170.86 100.00 330.72 100.00 Z" fill="url(#bg-teal-ambient)"/>
+  </g>
+  <!-- Crisp machined specular inner rim + subtle edge definition -->
+  <path d="M 332.04 103.00 L 691.96 103.00 C 850.65 103.00 921.00 173.35 921.00 332.04 L 921.00 691.96 C 921.00 850.65 850.65 921.00 691.96 921.00 L 332.04 921.00 C 173.35 921.00 103.00 850.65 103.00 691.96 L 103.00 332.04 C 103.00 173.35 173.35 103.00 332.04 103.00 Z" stroke="url(#rim-light)" stroke-width="5"/>
+  <path d="M 331.16 101.00 L 692.84 101.00 C 852.31 101.00 923.00 171.69 923.00 331.16 L 923.00 692.84 C 923.00 852.31 852.31 923.00 692.84 923.00 L 331.16 923.00 C 171.69 923.00 101.00 852.31 101.00 692.84 L 101.00 331.16 C 101.00 171.69 171.69 101.00 331.16 101.00 Z" stroke="#0D1013" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Subtle soft ambient elevation shadow behind monogram -->
+  <g transform="translate(171.52, 189.52) scale(2.66)" opacity="0.22">
+    <path d="M 108.00 72.30 L 143.00 93.30 L 143.00 94.50 Q 143.00 95.30 142.34 95.75 L 108.00 118.80 Z" fill="#050708"/>
+    <path d="M 21.00 118.80 L 55.50 98.80 L 106.00 130.80 L 106.00 133.30 L 72.50 153.30 L 21.00 120.50 Z" fill="#050708"/>
+    <path d="M 21.00 87.50 Q 21.00 80.50 27.00 76.90 L 96.57 35.16 Q 103.00 31.30 109.43 35.16 L 137.43 51.96 Q 143.00 55.30 143.00 61.80 L 143.00 92.30 Q 143.00 95.30 140.43 93.76 L 107.29 73.87 Q 103.00 71.30 98.71 73.87 L 21.86 119.99 Q 21.00 120.50 21.00 119.50 Z" fill="#050708"/>
+    <path d="M 17.00 191.20 Q 17.00 184.70 22.57 181.36 L 103.00 133.10 Q 106.00 131.30 106.00 134.80 L 106.00 164.80 Q 106.00 171.30 100.43 174.64 L 17.69 224.29 Q 17.00 224.70 17.00 223.90 Z" fill="#050708"/>
+    <path d="M 115.00 173.30 L 148.00 146.30 L 148.00 197.50 Q 148.00 199.50 146.29 200.53 L 115.69 218.89 Q 115.00 219.30 115.00 218.50 Z" fill="#050708"/>
+    <path d="M 145.00 149.50 L 170.00 130.50 L 238.29 198.79 Q 239.00 199.50 238.00 199.50 L 197.50 199.50 Q 195.00 199.50 193.23 197.73 Z" fill="#050708"/>
+    <path d="M 115.00 145.80 Q 115.00 139.30 119.95 135.09 L 193.10 72.92 Q 195.00 71.30 197.50 71.30 L 238.50 71.30 Q 239.00 71.30 238.62 71.62 L 115.76 176.05 Q 115.00 176.70 115.00 175.70 Z" fill="#050708"/>
+  </g>
+
+  <!-- S/K folded-ribbon monogram (dark-mode palette) -->
+  <g transform="translate(171.52, 175.52) scale(2.66)">
+    <!-- Folded S ribbon -->
+    <path d="M 108.00 72.30 L 143.00 93.30 L 143.00 94.50 Q 143.00 95.30 142.34 95.75 L 108.00 118.80 Z" fill="url(#ai-s-hang)"/>
+    <path d="M 21.00 118.80 L 55.50 98.80 L 106.00 130.80 L 106.00 133.30 L 72.50 153.30 L 21.00 120.50 Z" fill="url(#ai-s-mid)"/>
+    <path d="M 21.00 87.50 Q 21.00 80.50 27.00 76.90 L 96.57 35.16 Q 103.00 31.30 109.43 35.16 L 137.43 51.96 Q 143.00 55.30 143.00 61.80 L 143.00 92.30 Q 143.00 95.30 140.43 93.76 L 107.29 73.87 Q 103.00 71.30 98.71 73.87 L 21.86 119.99 Q 21.00 120.50 21.00 119.50 Z" fill="url(#ai-s-top)"/>
+    <path d="M 17.00 191.20 Q 17.00 184.70 22.57 181.36 L 103.00 133.10 Q 106.00 131.30 106.00 134.80 L 106.00 164.80 Q 106.00 171.30 100.43 174.64 L 17.69 224.29 Q 17.00 224.70 17.00 223.90 Z" fill="url(#ai-s-bot)"/>
+    <!-- Folded K ribbon -->
+    <path d="M 115.00 173.30 L 148.00 146.30 L 148.00 197.50 Q 148.00 199.50 146.29 200.53 L 115.69 218.89 Q 115.00 219.30 115.00 218.50 Z" fill="url(#ai-k-stem)"/>
+    <path d="M 145.00 149.50 L 170.00 130.50 L 238.29 198.79 Q 239.00 199.50 238.00 199.50 L 197.50 199.50 Q 195.00 199.50 193.23 197.73 Z" fill="url(#ai-k-leg)"/>
+    <path d="M 115.00 145.80 Q 115.00 139.30 119.95 135.09 L 193.10 72.92 Q 195.00 71.30 197.50 71.30 L 238.50 71.30 Q 239.00 71.30 238.62 71.62 L 115.76 176.05 Q 115.00 176.70 115.00 175.70 Z" fill="url(#ai-k-arm)"/>
+  </g>
+</svg>

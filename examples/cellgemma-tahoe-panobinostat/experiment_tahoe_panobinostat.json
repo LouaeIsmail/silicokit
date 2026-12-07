@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "exp_cellgemma_tahoe_panobinostat",
+  "adapter_id": "cellgemma-e4b",
+  "task_id": "perturbation_prediction",
+  "backend_requested": "pytorch_mps",
+  "precision": "bfloat16",
+  "seed": 42,
+  "smoke_params": {
+    "decoder_id": "tahoe",
+    "perturbation_type": "drug",
+    "cell_idx": 0,
+    "drug_name": "Panobinostat",
+    "drug_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+    "concentration_um": 0.5,
+    "max_new_tokens": 50,
+    "do_sample": true,
+    "temperature": 0.7
+  },
+  "full_params": {
+    "decoder_id": "tahoe",
+    "perturbation_type": "drug",
+    "cell_idx": 0,
+    "drug_name": "Panobinostat",
+    "drug_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+    "concentration_um": 0.5,
+    "max_new_tokens": 8192,
+    "do_sample": true,
+    "temperature": 0.7
+  },
+  "k562_knockdown_params": {
+    "decoder_id": "k562",
+    "perturbation_type": "genetic_knockdown",
+    "cell_idx": 0,
+    "target_gene": "MYC",
+    "max_new_tokens": 8192,
+    "do_sample": true,
+    "temperature": 0.7
+  }
+}

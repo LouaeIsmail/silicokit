@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "workflow_id": "w2-blinded-perturbation-validation",
+  "split_spec": {
+    "split_id": "heldout-v1",
+    "group_column": "perturbation",
+    "eval_fraction": 0.2,
+    "seed": 42,
+    "fit_conditions_disjoint_required": true
+  },
+  "eval_config": {
+    "metrics_requested": [
+      "delta_pearson_r",
+      "delta_spearman_rho",
+      "delta_rmse",
+      "delta_mae",
+      "top_20_deg_jaccard",
+      "top_50_deg_direction_accuracy"
+    ],
+    "baselines": ["zero_change", "mean_observed_delta"],
+    "normalization_state_required": "cp10k_log1p",
+    "replicate_unit": "condition"
+  }
+}

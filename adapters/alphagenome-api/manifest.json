@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "alphagenome-api",
+  "display_name": "AlphaGenome (Hosted API)",
+  "adapter_version": "0.1.0",
+  "publisher": "Google DeepMind",
+  "upstream_repo_id": null,
+  "upstream_repo_url": "https://deepmind.google/science/alphagenome/",
+  "model_card_url": "https://deepmind.google/science/alphagenome/",
+  "license_spdx": "LicenseRef-AlphaGenome-NonCommercial-API",
+  "license_url": "https://deepmind.google/science/alphagenome/",
+  "license_gate": "external_api_key",
+  "usage_restrictions": [
+    "non_commercial_research_only",
+    "external_api_key_required",
+    "no_ml_training_on_outputs",
+    "explicit_network_egress_required"
+  ],
+  "execution_mode": "hosted_api",
+  "trust_level": "builtin_verified",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["hosted_api"],
+  "revisions": [
+    {
+      "variant_id": "hosted-api-v1",
+      "precision": "mixed",
+      "quantization_label": null,
+      "upstream_ref": "api-v1",
+      "env_lock_file": "workers/python/uv.lock",
+      "files": [],
+      "optional_assets": [],
+      "memory_requirements": {
+        "hosted_api": {
+          "min_bytes": 0,
+          "max_bytes": 0,
+          "provenance": "upstream_doc"
+        }
+      },
+      "reference_examples": []
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "genomic_track_prediction",
+      "display_name": "Genomic Regulatory Track & Variant Effect Prediction (API)",
+      "description": "Connects to the official Google DeepMind AlphaGenome API with user-supplied API credentials to predict multi-modal regulatory tracks across a genomic interval. Zero local weights.",
+      "input_port_type": "GenomicIntervalSet",
+      "output_port_types": ["GenomicTracks"],
+      "output_units": "track_specific_signal",
+      "parameters_json_schema": {
+        "type": "object",
+        "required": ["assembly", "chromosome", "start", "end", "non_commercial_terms_accepted"],
+        "properties": {
+          "assembly": {
+            "type": "string",
+            "title": "Genome Assembly",
+            "enum": ["GRCh38", "GRCm39"],
+            "default": "GRCh38"
+          },
+          "chromosome": { "type": "string", "title": "Chromosome (e.g. chr22)" },
+          "start": { "type": "integer", "title": "Interval Start (0-based)", "minimum": 0 },
+          "end": { "type": "integer", "title": "Interval End", "minimum": 1 },
+          "output_tracks": {
+            "type": "array",
+            "title": "Requested Output Modalities",
+            "items": {
+              "type": "string",
+              "enum": ["RNA_SEQ", "ATAC", "DNASE", "CAGE", "CHIP_HISTONE", "SPLICE_SITES"]
+            },
+            "default": ["RNA_SEQ", "ATAC"]
+          },
+          "non_commercial_terms_accepted": {
+            "type": "boolean",
+            "title": "Acknowledge Non-Commercial Research Terms",
+            "default": false
+          }
+        }
+      },
+      "example_params": {
+        "assembly": "GRCh38",
+        "chromosome": "chr22",
+        "start": 35677410,
+        "end": 36725986,
+        "output_tracks": ["RNA_SEQ", "ATAC"],
+        "non_commercial_terms_accepted": false
+      }
+    }
+  ],
+  "limitations": [
+    "Optional hosted API-only adapter (0 B local weights); unavailable in Offline Mode.",
+    "Requires user-provided AlphaGenome API key stored in macOS Keychain and explicit non-commercial research terms acknowledgment.",
+    "Genomic interval lengths must match supported AlphaGenome sequence windows (16,384; 131,072; 524,288; or 1,048,576 bp)."
+  ],
+  "validation_status": "blocked_gate"
+}

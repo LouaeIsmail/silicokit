@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/assertion-ast.schema.json",
+  "title": "SilicoKit Executable Scientific Assertion AST & Evaluation",
+  "description": "Safe, non-eval typed assertion AST separating researcher claim text from executable computational criteria.",
+  "oneOf": [
+    { "$ref": "#/$defs/AssertionRevision" },
+    { "$ref": "#/$defs/AssertionEvaluation" }
+  ],
+  "$defs": {
+    "Operand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref"],
+          "properties": {
+            "kind": { "const": "metric_ref" },
+            "ref": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref"],
+          "properties": {
+            "kind": { "const": "baseline_ref" },
+            "ref": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "constant" },
+            "value": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "SetOperand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref"],
+          "properties": {
+            "kind": { "enum": ["metric_set_ref", "baseline_set_ref"] },
+            "ref": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "items"],
+          "properties": {
+            "kind": { "const": "constant_set" },
+            "items": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "CriterionNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right"],
+          "properties": {
+            "op": { "enum": ["gt", "gte", "lt", "lte", "eq", "neq"] },
+            "left": { "$ref": "#/$defs/Operand" },
+            "right": { "$ref": "#/$defs/Operand" },
+            "tol": { "type": "number", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "value", "min", "max", "inclusive_min", "inclusive_max"],
+          "properties": {
+            "op": { "const": "between" },
+            "value": { "$ref": "#/$defs/Operand" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "inclusive_min": { "type": "boolean" },
+            "inclusive_max": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "value"],
+          "properties": {
+            "op": { "const": "is_finite" },
+            "value": { "$ref": "#/$defs/Operand" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right", "threshold"],
+          "properties": {
+            "op": { "enum": ["difference_gte", "difference_lte", "ratio_gte", "ratio_lte"] },
+            "left": { "$ref": "#/$defs/Operand" },
+            "right": { "$ref": "#/$defs/Operand" },
+            "threshold": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right", "tolerance"],
+          "properties": {
+            "op": { "const": "abs_diff_lte" },
+            "left": { "$ref": "#/$defs/Operand" },
+            "right": { "$ref": "#/$defs/Operand" },
+            "tolerance": { "type": "number", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right", "threshold"],
+          "properties": {
+            "op": { "enum": ["set_overlap_gte", "jaccard_gte"] },
+            "left": { "$ref": "#/$defs/SetOperand" },
+            "right": { "$ref": "#/$defs/SetOperand" },
+            "threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "children"],
+          "properties": {
+            "op": { "enum": ["all", "any"] },
+            "children": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": { "$ref": "#/$defs/CriterionNode" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "child"],
+          "properties": {
+            "op": { "const": "not" },
+            "child": { "$ref": "#/$defs/CriterionNode" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "evaluator_id", "params"],
+          "properties": {
+            "op": { "const": "registered_evaluator" },
+            "evaluator_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{1,64}$" },
+            "params": {
+              "type": "object",
+              "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+            }
+          }
+        }
+      ]
+    },
+    "AssertionScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evaluation_split": { "type": ["string", "null"] },
+        "aggregation": { "type": ["string", "null"] },
+        "gene_set": { "type": ["string", "null"] },
+        "min_denominator_n": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "AssertionRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "assertion_id", "version_num", "claim_text", "metric_ref", "criterion_ast", "scope", "rationale", "created_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "assertion_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "version_num": { "type": "integer", "minimum": 1 },
+        "parent_revision_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "claim_text": { "type": "string", "minLength": 1 },
+        "metric_ref": { "type": "string", "minLength": 1 },
+        "baseline_ref": { "type": ["string", "null"] },
+        "criterion_ast": { "$ref": "#/$defs/CriterionNode" },
+        "scope": { "$ref": "#/$defs/AssertionScope" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evaluator_id": { "type": ["string", "null"] },
+        "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" }
+      }
+    },
+    "AssertionEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "project_id", "assertion_revision_id", "status", "caveats", "dependency_digests", "evaluated_at"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+        "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "assertion_revision_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+        "run_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/EntityId" }, { "type": "null" }] },
+        "status": { "$ref": "common.schema.json#/$defs/AssertionStatus" },
+        "observed_value": {},
+        "baseline_value": {},
+        "computed_delta": { "type": ["number", "null"] },
+        "caveats": { "type": "array", "items": { "type": "string" } },
+        "dependency_digests": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/Sha256Hex" } },
+        "evaluated_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+        "stale_since": { "oneOf": [{ "$ref": "common.schema.json#/$defs/TimestampUtc" }, { "type": "null" }] },
+        "stale_reason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

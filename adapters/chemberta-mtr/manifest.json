@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "chemberta-mtr",
+  "display_name": "ChemBERTa-2 (77M MTR)",
+  "adapter_version": "0.1.0",
+  "publisher": "DeepChem",
+  "upstream_repo_id": "DeepChem/ChemBERTa-77M-MTR",
+  "upstream_repo_url": "https://github.com/deepchem/deepchem",
+  "model_card_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR",
+  "license_spdx": "MIT",
+  "license_url": "https://github.com/deepchem/deepchem/blob/master/LICENSE",
+  "license_gate": "open",
+  "usage_restrictions": [
+    "research_only",
+    "non_clinical",
+    "upstream_pytorch_bin_weights_only_load"
+  ],
+  "execution_mode": "local_weights",
+  "trust_level": "builtin_verified",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["pytorch_mps", "pytorch_cpu"],
+  "revisions": [
+    {
+      "variant_id": "official-fp32",
+      "precision": "float32",
+      "quantization_label": null,
+      "upstream_ref": "66b895cab8adebea0cb59a8effa66b2020f204ca",
+      "env_lock_file": "workers/python/uv.lock",
+      "files": [
+        {
+          "relative_path": "config.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/config.json",
+          "byte_size": 17669,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "config"
+        },
+        {
+          "relative_path": "pytorch_model.bin",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/pytorch_model.bin",
+          "byte_size": 14036589,
+          "sha256": "7882205587d3985c07e425632d0e57ba0fc2fc778e3b47aab02aef9b7961407f",
+          "is_safetensors": false,
+          "asset_group": "weights"
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/tokenizer.json",
+          "byte_size": 8262,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/tokenizer_config.json",
+          "byte_size": 1271,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "vocab.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/vocab.json",
+          "byte_size": 6963,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "merges.txt",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/merges.txt",
+          "byte_size": 52,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/special_tokens_map.json",
+          "byte_size": 420,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "added_tokens.json",
+          "download_url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR/resolve/66b895cab8adebea0cb59a8effa66b2020f204ca/added_tokens.json",
+          "byte_size": 25,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        }
+      ],
+      "optional_assets": [],
+      "memory_requirements": {
+        "pytorch_mps": {
+          "min_bytes": 180000000,
+          "max_bytes": 450000000,
+          "provenance": "estimated"
+        },
+        "pytorch_cpu": {
+          "min_bytes": 180000000,
+          "max_bytes": 420000000,
+          "provenance": "estimated"
+        }
+      },
+      "reference_examples": [
+        {
+          "example_id": "chemberta-molecular-embeddings",
+          "title": "ChemBERTa-2 Molecular Embeddings & RDKit Descriptor Comparison",
+          "path": "examples/chemberta-molecular-embeddings/project.silicokit.json"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "molecular_embedding",
+      "display_name": "Molecular SMILES Embeddings & Multi-Task Descriptor Head",
+      "description": "Validates and canonicalizes SMILES with RDKit, runs native RoBERTa ChemBERTa-77M-MTR (trust_remote_code=False) to output 384-dim molecular embeddings, pairwise cosine similarities, and standardized MTR head predictions.",
+      "input_port_type": "MoleculeSmilesTable",
+      "output_port_types": ["EmbeddingMatrix", "ScalarPropertyPrediction"],
+      "output_units": "embedding_384d_float32_and_standardized_mtr_zscore",
+      "parameters_json_schema": {
+        "type": "object",
+        "properties": {
+          "pooling": {
+            "type": "string",
+            "title": "Token Pooling Mode",
+            "enum": ["mean", "cls"],
+            "default": "mean"
+          },
+          "compute_projection": {
+            "type": "string",
+            "title": "2D Projection Export",
+            "enum": ["none", "pca"],
+            "default": "pca"
+          },
+          "include_mtr_head": {
+            "type": "boolean",
+            "title": "Export Multi-Task Regression Head (200 standardized descriptors)",
+            "default": true
+          }
+        }
+      },
+      "example_params": {
+        "pooling": "mean",
+        "compute_projection": "pca",
+        "include_mtr_head": true
+      }
+    }
+  ],
+  "limitations": [
+    "Research-only small-molecule transformer encoder; outputs are NOT clinical safety, toxicity, or drug-efficacy validations.",
+    "Upstream Hugging Face repository publishes pytorch_model.bin (not safetensors); SilicoKit enforces native RoBERTa loading with trust_remote_code=False and PyTorch safe weights_only=True deserialization.",
+    "ChemBERTa-77M-MTR multi-task regression head outputs are normalized relative to PubChem training distribution and are explicitly separated from deterministic RDKit physicochemical descriptors."
+  ],
+  "validation_status": "smoke_tested"
+}

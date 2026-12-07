@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/common.schema.json",
+  "title": "SilicoKit Common Primitives & Enumerations",
+  "description": "Shared primitive types, enumerations, and structured error schema for SilicoKit v1 contracts.",
+  "$defs": {
+    "EntityId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "TimestampUtc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "RelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\u0000\\\\]+$"
+    },
+    "SchemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "ByteCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "DataOrigin": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "predicted",
+        "computed",
+        "synthetic_fixture",
+        "synthetic",
+        "reference_example"
+      ]
+    },
+    "ValidationStatus": {
+      "type": "string",
+      "enum": [
+        "not_installed",
+        "installed_unverified",
+        "smoke_tested",
+        "reference_parity_verified",
+        "unsupported",
+        "blocked_gate"
+      ]
+    },
+    "LicenseGate": {
+      "type": "string",
+      "enum": [
+        "open",
+        "terms_acknowledgment",
+        "hf_gated",
+        "external_api_key"
+      ]
+    },
+    "ExecutionMode": {
+      "type": "string",
+      "enum": [
+        "local_weights",
+        "hosted_api",
+        "remote_worker"
+      ]
+    },
+    "ComputeBackend": {
+      "type": "string",
+      "enum": [
+        "pytorch_mps",
+        "pytorch_cpu",
+        "mlx_bf16",
+        "mlx_quantized_ple_safe",
+        "remote_cuda",
+        "remote_mps",
+        "remote_cpu",
+        "hosted_api"
+      ]
+    },
+    "PrecisionDtype": {
+      "type": "string",
+      "enum": [
+        "float32",
+        "bfloat16",
+        "float16",
+        "int8_ple_safe",
+        "mixed"
+      ]
+    },
+    "RunStatus": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "validating",
+        "running",
+        "cancelling",
+        "completed",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "RunOrigin": {
+      "type": "string",
+      "enum": [
+        "manual_ui",
+        "human",
+        "cli",
+        "agent",
+        "agent_approved",
+        "mcp_approved",
+        "workflow_dag",
+        "sensitivity_branch"
+      ]
+    },
+    "AssertionStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "running",
+        "criterion-met",
+        "criterion-not-met",
+        "criterion_met",
+        "criterion_not_met",
+        "inconclusive",
+        "error",
+        "stale"
+      ]
+    },
+    "TrainingExposureStatus": {
+      "type": "string",
+      "enum": [
+        "verified_disjoint_split",
+        "domain_overlap_possible",
+        "known_training_exposure",
+        "unknown"
+      ]
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": [
+        "read_only",
+        "local_write",
+        "heavy_compute",
+        "network_egress",
+        "system_control"
+      ]
+    },
+    "ApprovalDecision": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "denied",
+        "expired"
+      ]
+    },
+    "DiagnosticSeverity": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warning",
+        "unknown",
+        "info"
+      ]
+    },
+    "ErrorCode": {
+      "type": "string",
+      "enum": [
+        "VALIDATION_ERROR",
+        "PREFLIGHT_BLOCKED",
+        "COMPATIBILITY_MISMATCH",
+        "LICENSE_GATE_REQUIRED",
+        "AUTH_REQUIRED",
+        "AUTH_FAILED",
+        "OFFLINE_MODE_BLOCKED",
+        "INSUFFICIENT_DISK",
+        "INSUFFICIENT_MEMORY",
+        "CHECKSUM_MISMATCH",
+        "ARCHIVE_UNSAFE",
+        "PATH_OUTSIDE_ROOT",
+        "APPROVAL_REQUIRED",
+        "APPROVAL_DENIED",
+        "WORKER_TIMEOUT",
+        "WORKER_CRASHED",
+        "CANCELLED",
+        "NOT_FOUND",
+        "CONFLICT",
+        "NUMERIC_NONFINITE",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "StructuredError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "recoverable"],
+      "properties": {
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message": { "type": "string", "minLength": 1 },
+        "recoverable": { "type": "boolean" },
+        "remediation": { "type": ["string", "null"] },
+        "details": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

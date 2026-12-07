@@ -1,0 +1,89 @@
+{
+  "torch_version": "2.15.0",
+  "mps_available": true,
+  "adapters": {
+    "example-plugin-kmer": {
+      "status": "PASS",
+      "events_streamed": 3,
+      "summary": {
+        "sequence_count": 4,
+        "k": 2,
+        "kmer_vocab_size": 207,
+        "mean_gravy": -0.36182
+      }
+    },
+    "esm2-t6-8m": {
+      "status": "PASS",
+      "pinned_sha": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+      "backend_mps": "pytorch_mps",
+      "adapter_vs_upstream_ref_max_abs_diff": 2.384185791015625e-07,
+      "mps_vs_cpu_max_abs_diff": 3.5762786865234375e-06,
+      "mps_vs_cpu_cosine_sim": 1.0,
+      "events_streamed_mps": 7
+    },
+    "chemberta-mtr": {
+      "status": "PASS",
+      "pinned_sha": "66b895cab8adebea0cb59a8effa66b2020f204ca",
+      "trust_remote_code": false,
+      "backend_mps": "pytorch_mps",
+      "adapter_vs_upstream_ref_max_abs_diff": 2.384185791015625e-07,
+      "mps_vs_cpu_max_abs_diff": 7.748603820800781e-07,
+      "mps_vs_cpu_cosine_sim": 1.0,
+      "events_streamed_mps": 3
+    },
+    "txgemma-2b-predict": {
+      "status": "BLOCKED_GATE_TRUTHFULLY_ENFORCED",
+      "pinned_sha": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+      "error_code": "LICENSE_GATE_REQUIRED",
+      "error_message": "google/txgemma-2b-predict weights are not installed locally and are gated under Health AI Developer Foundations Terms of Use (HTTP 401 GatedRepo without HF token)."
+    },
+    "cellgemma-e4b": {
+      "status": "PASS",
+      "pinned_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "backend_actual": "pytorch_mps",
+      "precision": "bfloat16",
+      "smoke_50_summary": {
+        "decoder_id": "tahoe",
+        "gene_count": 19720,
+        "parsed_up_count": 13,
+        "parsed_down_count": 12,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 2.013689
+      },
+      "greedy_64_summary": {
+        "decoder_id": "tahoe",
+        "gene_count": 19720,
+        "parsed_up_count": 16,
+        "parsed_down_count": 16,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 1.825733
+      },
+      "greedy_64_exact_match_vs_upstream_hf": true,
+      "k562_myc_128_summary": {
+        "decoder_id": "k562",
+        "gene_count": 18238,
+        "parsed_up_count": 32,
+        "parsed_down_count": 32,
+        "pred_expr_min": 0.0,
+        "pred_expr_max": 5.631272
+      },
+      "events_streamed_smoke": 5
+    }
+  },
+  "worker_handshake": {
+    "worker": "silicokit-worker",
+    "worker_version": "0.1.0",
+    "protocol_version": "1.0",
+    "python_version": "3.12.16",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "devices": {
+      "mps_available": true,
+      "mlx_available": false,
+      "torch_version": "2.15.0",
+      "os": "Darwin",
+      "arch": "arm64"
+    },
+    "replayed_events": []
+  }
+}

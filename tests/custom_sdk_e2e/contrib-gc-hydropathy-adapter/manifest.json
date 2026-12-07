@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "contrib-hydropathy-profiler",
+  "display_name": "Contrib Hydropathy & Composition Profiler (3rd-Party SDK)",
+  "adapter_version": "0.1.0",
+  "publisher": "Independent SDK Contributor",
+  "upstream_repo_id": null,
+  "upstream_repo_url": "https://example.org/contrib-hydropathy-profiler",
+  "model_card_url": "https://example.org/contrib-hydropathy-profiler#card",
+  "license_spdx": "MIT",
+  "license_url": "https://opensource.org/licenses/MIT",
+  "license_gate": "open",
+  "usage_restrictions": [
+    "research_only",
+    "deterministic_sequence_summary_only"
+  ],
+  "execution_mode": "local_weights",
+  "trust_level": "local_dev_approved",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["pytorch_cpu"],
+  "revisions": [
+    {
+      "variant_id": "kd1982-v1",
+      "precision": "float32",
+      "quantization_label": null,
+      "upstream_ref": "kd1982-pinned-v1",
+      "env_lock_file": "uv.lock",
+      "files": [
+        {
+          "relative_path": "hydropathy_scale.json",
+          "download_url": "https://example.org/contrib-hydropathy-profiler/hydropathy_scale.json",
+          "byte_size": 362,
+          "sha256": "70d7ecb0df00e943681e321dc3023e792e6b6b45744b4dab6c7bb842d8c733c3",
+          "is_safetensors": false,
+          "asset_group": "reference_asset"
+        }
+      ],
+      "optional_assets": [],
+      "memory_requirements": {
+        "pytorch_cpu": {
+          "min_bytes": 32000000,
+          "max_bytes": 128000000,
+          "provenance": "estimated"
+        }
+      },
+      "reference_examples": []
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "hydropathy_profile",
+      "display_name": "Sliding-Window Kyte-Doolittle Hydropathy Profile",
+      "description": "Independently authored third-party adapter computing sliding-window Kyte-Doolittle hydropathy profiles, transmembrane propensity flags, and 20-AA composition vectors.",
+      "input_port_type": "ProteinSequenceSet",
+      "output_port_types": ["EvaluationReport", "EmbeddingMatrix"],
+      "output_units": "kyte_doolittle_hydropathy_index",
+      "parameters_json_schema": {
+        "type": "object",
+        "properties": {
+          "window_size": {
+            "type": "integer",
+            "title": "Sliding Window Size (aa)",
+            "minimum": 3,
+            "maximum": 25,
+            "default": 9
+          },
+          "sleep_per_seq_ms": {
+            "type": "integer",
+            "title": "Optional Step Delay (ms, testing cancellation)",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 0
+          }
+        }
+      },
+      "example_params": {
+        "window_size": 9
+      }
+    }
+  ],
+  "limitations": [
+    "Computes classical Kyte-Doolittle sequence hydropathy profiles only; does NOT predict 3D folding, membrane insertion free energy, or clinical pathogenicity.",
+    "Rejects non-canonical amino-acid symbols and sequences shorter than the configured window_size."
+  ],
+  "validation_status": "smoke_tested"
+}

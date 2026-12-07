@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/model-registry-manifest.schema.json",
+  "title": "SilicoKitModelRegistryManifest",
+  "description": "Canonical manifest schema for built-in and plugin scientific model adapters (adapters/*/manifest.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "adapter_version",
+    "publisher",
+    "model_card_url",
+    "license_spdx",
+    "license_url",
+    "license_gate",
+    "execution_mode",
+    "supported_platforms",
+    "supported_backends",
+    "revisions",
+    "tasks",
+    "limitations",
+    "validation_status"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+    "display_name": { "type": "string", "minLength": 1 },
+    "adapter_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([+-][A-Za-z0-9.-]+)?$" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "upstream_repo_id": { "type": ["string", "null"] },
+    "upstream_repo_url": { "type": ["string", "null"], "format": "uri" },
+    "model_card_url": { "type": "string", "format": "uri" },
+    "license_spdx": { "type": "string", "minLength": 1 },
+    "license_url": { "type": "string", "format": "uri" },
+    "license_gate": { "$ref": "common.schema.json#/$defs/LicenseGate" },
+    "usage_restrictions": { "type": "array", "items": { "type": "string" } },
+    "execution_mode": { "$ref": "common.schema.json#/$defs/ExecutionMode" },
+    "trust_level": { "enum": ["builtin_verified", "signed_plugin", "local_dev_approved"] },
+    "supported_platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["macos-arm64", "linux-x86_64", "linux-arm64"] }
+    },
+    "supported_backends": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/ComputeBackend" }
+    },
+    "revisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant_id", "precision", "upstream_ref", "env_lock_file", "files"],
+        "properties": {
+          "variant_id": { "type": "string", "minLength": 1 },
+          "precision": { "$ref": "common.schema.json#/$defs/PrecisionDtype" },
+          "quantization_label": { "type": ["string", "null"] },
+          "upstream_ref": { "type": "string", "minLength": 1, "description": "Pinned commit SHA or tag resolved to immutable SHA before download" },
+          "env_lock_file": { "$ref": "common.schema.json#/$defs/RelativePath" },
+          "files": {
+            "type": "array",
+            "items": { "$ref": "core-entities.schema.json#/$defs/ModelArtifactFile" }
+          },
+          "optional_assets": {
+            "type": "array",
+            "items": { "$ref": "core-entities.schema.json#/$defs/ModelArtifactFile" }
+          },
+          "memory_requirements": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["min_bytes", "max_bytes", "provenance"],
+              "properties": {
+                "min_bytes": { "$ref": "common.schema.json#/$defs/ByteCount" },
+                "max_bytes": { "$ref": "common.schema.json#/$defs/ByteCount" },
+                "provenance": { "enum": ["measured_m1_max", "upstream_doc", "estimated"] }
+              }
+            }
+          },
+          "reference_examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["example_id", "title", "path"],
+              "properties": {
+                "example_id": { "type": "string" },
+                "title": { "type": "string" },
+                "path": { "$ref": "common.schema.json#/$defs/RelativePath" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "core-entities.schema.json#/$defs/AdapterTaskSchema" }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "validation_status": { "$ref": "common.schema.json#/$defs/ValidationStatus" }
+  }
+}

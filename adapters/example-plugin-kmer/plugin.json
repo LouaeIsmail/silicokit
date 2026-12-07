@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "plugin_id": "example-plugin-kmer",
+  "plugin_version": "0.1.0",
+  "trust_level": "local_dev_approved",
+  "author": "SilicoKit Plugin SDK Example Contributors",
+  "license_spdx": "MIT",
+  "permissions": [
+    "read_project_inputs",
+    "write_project_outputs"
+  ],
+  "network_egress_allowed": false,
+  "isolated_worker_required": true,
+  "manifest_path": "manifest.json",
+  "adapter_module": "adapter.py"
+}

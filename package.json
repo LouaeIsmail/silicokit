@@ -1,0 +1,30 @@
+{
+  "name": "silicokit-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "workspaces": [
+    "packages/contracts",
+    "packages/ui",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace=@silicokit/contracts && npm run build --workspace=@silicokit/ui && npm run build --workspace=@silicokit/desktop",
+    "lint": "eslint packages apps/desktop/src",
+    "test": "npm run test --workspaces --if-present",
+    "dev:desktop": "npm run dev --workspace=@silicokit/desktop"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

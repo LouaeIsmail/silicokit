@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "esm2-t6-8m",
+  "display_name": "ESM-2 (t6 8M UR50D)",
+  "adapter_version": "0.1.0",
+  "publisher": "Meta Fundamental AI Research (FAIR)",
+  "upstream_repo_id": "facebook/esm2_t6_8M_UR50D",
+  "upstream_repo_url": "https://github.com/facebookresearch/esm",
+  "model_card_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D",
+  "license_spdx": "MIT",
+  "license_url": "https://github.com/facebookresearch/esm/blob/main/LICENSE",
+  "license_gate": "open",
+  "usage_restrictions": [
+    "research_only",
+    "sequence_embeddings_not_3d_structures"
+  ],
+  "execution_mode": "local_weights",
+  "trust_level": "builtin_verified",
+  "supported_platforms": ["macos-arm64", "linux-x86_64", "linux-arm64"],
+  "supported_backends": ["pytorch_mps", "pytorch_cpu"],
+  "revisions": [
+    {
+      "variant_id": "official-fp32",
+      "precision": "float32",
+      "quantization_label": null,
+      "upstream_ref": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+      "env_lock_file": "workers/python/uv.lock",
+      "files": [
+        {
+          "relative_path": "config.json",
+          "download_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/config.json",
+          "byte_size": 775,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "config"
+        },
+        {
+          "relative_path": "model.safetensors",
+          "download_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/model.safetensors",
+          "byte_size": 31384292,
+          "sha256": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+          "is_safetensors": true,
+          "asset_group": "weights"
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "download_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/special_tokens_map.json",
+          "byte_size": 125,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "download_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/tokenizer_config.json",
+          "byte_size": 95,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        },
+        {
+          "relative_path": "vocab.txt",
+          "download_url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/vocab.txt",
+          "byte_size": 93,
+          "sha256": null,
+          "is_safetensors": false,
+          "asset_group": "tokenizer"
+        }
+      ],
+      "optional_assets": [],
+      "memory_requirements": {
+        "pytorch_mps": {
+          "min_bytes": 250000000,
+          "max_bytes": 650000000,
+          "provenance": "measured_m1_max"
+        },
+        "pytorch_cpu": {
+          "min_bytes": 250000000,
+          "max_bytes": 550000000,
+          "provenance": "measured_m1_max"
+        }
+      },
+      "reference_examples": [
+        {
+          "example_id": "esm2-ubiquitin-insulin",
+          "title": "ESM-2 Protein Sequence Embeddings (Ubiquitin, Insulin B, Lysozyme, Myoglobin)",
+          "path": "examples/esm2-ubiquitin-insulin/project.silicokit.json"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "protein_embedding",
+      "display_name": "Protein Sequence Embeddings (320-dim)",
+      "description": "Computes per-residue (L x 320) and special-token-excluded pooled (320-dim) protein embeddings with optional PCA projection (N >= 3). Embeddings are NOT 3D protein structures.",
+      "input_port_type": "ProteinSequenceSet",
+      "output_port_types": ["EmbeddingMatrix"],
+      "output_units": "embedding_320d_float32",
+      "parameters_json_schema": {
+        "type": "object",
+        "properties": {
+          "pooling": {
+            "type": "string",
+            "title": "Pooling Mode",
+            "enum": ["residue_mean", "residue_max", "cls_token", "per_residue"],
+            "default": "residue_mean"
+          },
+          "length_policy": {
+            "type": "string",
+            "title": "Long Sequence (>1022 aa) Policy",
+            "enum": ["reject", "truncate_1022", "sliding_window"],
+            "default": "reject"
+          },
+          "compute_projection": {
+            "type": "string",
+            "title": "2D Projection Export",
+            "enum": ["none", "pca"],
+            "default": "pca"
+          },
+          "allow_ambiguous_iupac": {
+            "type": "boolean",
+            "title": "Allow Ambiguous IUPAC Codes (B, U, Z, O, X)",
+            "default": true
+          }
+        }
+      },
+      "example_params": {
+        "pooling": "residue_mean",
+        "length_policy": "reject",
+        "compute_projection": "pca",
+        "allow_ambiguous_iupac": true
+      }
+    }
+  ],
+  "limitations": [
+    "ESM-2 outputs sequence representations (320-dim), NOT 3D protein structures, folding predictions, binding affinities, or functional proofs.",
+    "Maximum unchunked sequence length is 1,022 amino acids (1,024 tokens minus <cls> and <eos>); sequences longer than 1,022 aa fail preflight unless an explicit windowing/truncation policy is selected.",
+    "PCA 2D projection requires at least 3 sequences; UMAP requires at least 15 sequences."
+  ],
+  "validation_status": "reference_parity_verified"
+}

@@ -1,0 +1,39 @@
+[package]
+name = "silicokit-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Headless CLI, offline scientific report generator, and MCP server entrypoint sharing the SilicoKit Rust core engine."
+
+[lib]
+name = "silicokit_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "silicokit"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+silicokit-core.workspace = true
+silicokit-installer.workspace = true
+silicokit-security.workspace = true
+silicokit-workers.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

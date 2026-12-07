@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "proj_example_cellgemma_tahoe",
+  "name": "CellGemma E4B Reference Perturbation Workflow (Tahoe & K562)",
+  "slug": "cellgemma-tahoe-panobinostat",
+  "description": "Official two-stage CellGemma E4B reference workflow demonstrating Tahoe Panobinostat (0.5 uM) drug perturbation and K562 MYC genetic knockdown with dataset-specific ExpressionDecoders and global mean-shift baselines.",
+  "root_path": ".",
+  "tags": ["reference_example", "cellgemma-e4b", "perturbation", "transcriptomics", "W1"],
+  "model_references": [
+    {
+      "adapter_id": "cellgemma-e4b",
+      "upstream_repo_id": "google/cellgemma-e4b",
+      "upstream_commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "license_spdx": "Apache-2.0",
+      "required_decoders": ["tahoe", "k562"],
+      "weights_bundled": false
+    }
+  ],
+  "created_at": "2026-12-06T07:00:00.000Z",
+  "updated_at": "2026-12-06T07:00:00.000Z"
+}

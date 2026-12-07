@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/installer",
+    "crates/workers",
+    "crates/security",
+    "crates/cli",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+authors = ["SilicoKit Contributors"]
+repository = "https://github.com/LouaeIsmail/silicokit"
+
+[workspace.dependencies]
+silicokit-core = { path = "crates/core" }
+silicokit-installer = { path = "crates/installer" }
+silicokit-workers = { path = "crates/workers" }
+silicokit-security = { path = "crates/security" }
+
+anyhow = "1.0"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dirs = "5.0"
+flate2 = "1.0"
+futures-util = "0.3"
+hex = "0.4"
+keyring = { version = "3.6", features = ["apple-native"] }
+portable-pty = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+rusqlite = { version = "0.32", features = ["bundled", "chrono", "serde_json"] }
+security-framework = "3.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tar = "0.4"
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tempfile = "3.14"
+thiserror = "2.0"
+tokio = { version = "1.42", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+url = { version = "2.5", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

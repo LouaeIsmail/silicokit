@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "contrib-hydropathy-profiler",
+  "display_name": "Contrib Hydropathy & Composition Profiler (3rd-Party SDK)",
+  "version": "0.1.0",
+  "publisher": "Independent SDK Contributor",
+  "license_spdx": "MIT",
+  "entry_module": "adapter.py",
+  "uv_lock_sha256": "5e3ec3cf5758fdd69a5449c1094126bc2860b4b494921f300d33480cbd3d5538",
+  "declared_permissions": ["read_project", "write_project"],
+  "trust_remote_code": false
+}

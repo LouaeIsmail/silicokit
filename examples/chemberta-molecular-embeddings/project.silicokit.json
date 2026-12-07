@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "proj_example_chemberta_mtr",
+  "name": "ChemBERTa-2 Molecular Embeddings & RDKit Descriptor Comparison",
+  "slug": "chemberta-molecular-embeddings",
+  "description": "Ungated, openly licensed local molecular transformer workflow using DeepChem/ChemBERTa-77M-MTR (native RoBERTa, trust_remote_code=False) with RDKit SMILES validation, 384-dim embeddings, pairwise cosine similarity, PCA projection, and standardized MTR outputs.",
+  "root_path": ".",
+  "tags": ["reference_example", "chemberta-mtr", "molecules", "ungated_local", "W3"],
+  "model_references": [
+    {
+      "adapter_id": "chemberta-mtr",
+      "upstream_repo_id": "DeepChem/ChemBERTa-77M-MTR",
+      "upstream_commit_sha": "66b895cab8adebea0cb59a8effa66b2020f204ca",
+      "license_spdx": "MIT",
+      "weights_bundled": false
+    }
+  ],
+  "created_at": "2026-12-06T07:00:00.000Z",
+  "updated_at": "2026-12-06T07:00:00.000Z"
+}

@@ -1,0 +1,81 @@
+# Build outputs
+.artifacts/
+/target/
+**/target/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Node / frontend
+node_modules/
+.npm/
+.vite/
+coverage/
+
+# Python / uv
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# SQLite & local workspace user state
+.silicokit/
+SilicoKitProjects/
+/~/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Scientific model weights, caches, and large local artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.npz
+*.h5ad
+!fixtures/synthetic/*.h5ad
+*.loom
+.cache/
+
+# Tauri / macOS packaging artifacts
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/target/
+*.dmg
+*.app/
+
+# Secrets & local environment files (never commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# macOS OS clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor & IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~

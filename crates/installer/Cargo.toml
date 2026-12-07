@@ -1,0 +1,31 @@
+[package]
+name = "silicokit-installer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Apple Silicon hardware preflight, HF Hub manifest resolution, resumable SHA-256 model downloads, CAS refcounting, and isolated uv Python environment provisioning for SilicoKit."
+
+[dependencies]
+chrono.workspace = true
+dirs.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+silicokit-security.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

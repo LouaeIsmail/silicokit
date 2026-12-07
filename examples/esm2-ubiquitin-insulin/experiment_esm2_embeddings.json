@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment_id": "exp_esm2_reference",
+  "adapter_id": "esm2-t6-8m",
+  "task_id": "protein_embedding",
+  "backend_requested": "pytorch_mps",
+  "precision": "float32",
+  "seed": 42,
+  "params": {
+    "pooling": "residue_mean",
+    "length_policy": "reject",
+    "compute_projection": "pca",
+    "allow_ambiguous_iupac": true
+  },
+  "inputs": {
+    "fasta_path": "proteins_reference.fasta"
+  }
+}

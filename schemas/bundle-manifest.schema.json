@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silicokit.org/schemas/v1/bundle-manifest.schema.json",
+  "title": "SilicoKit Portable Project Bundle Manifest",
+  "description": "Manifest stored at the root of portable .silicokit.tar.zst / .silicokit-bundle.tar.gz archives. Forbids secrets and excludes model weights by default.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "created_at",
+    "silicokit_version",
+    "project_id",
+    "project_name",
+    "contains_weights",
+    "contains_secrets",
+    "model_references",
+    "environment_locks",
+    "datasets",
+    "files"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/SchemaVersion" },
+    "bundle_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+    "created_at": { "$ref": "common.schema.json#/$defs/TimestampUtc" },
+    "silicokit_version": { "type": "string", "minLength": 1 },
+    "project_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+    "project_name": { "type": "string", "minLength": 1 },
+    "description": { "type": ["string", "null"] },
+    "contains_weights": { "type": "boolean" },
+    "contains_secrets": { "const": false },
+    "reproducibility_tolerance": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "atol": { "type": "number", "minimum": 0 },
+        "rtol": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "model_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["adapter_id", "variant_id", "upstream_repo_id", "upstream_commit_sha", "license_spdx", "included_in_bundle"],
+        "properties": {
+          "adapter_id": { "type": "string", "minLength": 1 },
+          "variant_id": { "type": "string", "minLength": 1 },
+          "upstream_repo_id": { "type": "string" },
+          "upstream_commit_sha": { "type": "string", "minLength": 7, "maxLength": 64 },
+          "decoder_id": { "type": ["string", "null"] },
+          "license_spdx": { "type": "string", "minLength": 1 },
+          "included_in_bundle": { "type": "boolean" }
+        }
+      }
+    },
+    "environment_locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "python_version", "platform_triple", "uv_lock_sha256", "lockfile_relative_path"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/EntityId" },
+          "name": { "type": "string" },
+          "python_version": { "type": "string" },
+          "platform_triple": { "type": "string" },
+          "uv_lock_sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+          "lockfile_relative_path": { "$ref": "common.schema.json#/$defs/RelativePath" }
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dataset_id", "name", "license", "redistribution_allowed", "included_in_bundle", "data_origin"],
+        "properties": {
+          "dataset_id": { "$ref": "common.schema.json#/$defs/EntityId" },
+          "name": { "type": "string" },
+          "accession": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"] },
+          "license": { "type": "string" },
+          "redistribution_allowed": { "type": "boolean" },
+          "included_in_bundle": { "type": "boolean" },
+          "data_origin": { "$ref": "common.schema.json#/$defs/DataOrigin" },
+          "checksum_sha256": { "oneOf": [{ "$ref": "common.schema.json#/$defs/Sha256Hex" }, { "type": "null" }] }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relative_path", "sha256", "byte_size"],
+        "properties": {
+          "relative_path": { "$ref": "common.schema.json#/$defs/RelativePath" },
+          "sha256": { "$ref": "common.schema.json#/$defs/Sha256Hex" },
+          "byte_size": { "$ref": "common.schema.json#/$defs/ByteCount" }
+        }
+      }
+    }
+  }
+}

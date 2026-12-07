@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "proj_example_esm2_proteins",
+  "name": "ESM-2 Protein Sequence Embeddings (Canonical Human & Reference Proteins)",
+  "slug": "esm2-ubiquitin-insulin",
+  "description": "Benign reference protein embedding workflow using facebook/esm2_t6_8M_UR50D (MIT, ungated) with special-token-excluded residue mean pooling, per-residue vectors, PCA 2D projection, and a separate experimental PDB coordinate snippet.",
+  "root_path": ".",
+  "tags": ["reference_example", "esm2-t6-8m", "protein_embeddings", "W3"],
+  "model_references": [
+    {
+      "adapter_id": "esm2-t6-8m",
+      "upstream_repo_id": "facebook/esm2_t6_8M_UR50D",
+      "upstream_commit_sha": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+      "license_spdx": "MIT",
+      "weights_bundled": false
+    }
+  ],
+  "created_at": "2026-12-06T07:00:00.000Z",
+  "updated_at": "2026-12-06T07:00:00.000Z"
+}

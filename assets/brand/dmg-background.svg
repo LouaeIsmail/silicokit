@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-label="SilicoKit macOS Installer Background">
+  <defs>
+    <style>
+      .title {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        letter-spacing: -0.35px;
+      }
+      .subtitle {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        fill: #9CA6B0;
+        letter-spacing: -0.05px;
+      }
+      .caption {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+        font-size: 12.5px;
+        font-weight: 400;
+        fill: #57606A;
+      }
+    </style>
+  </defs>
+
+  <!-- Crisp off-white #F7F8F9 drag surface ensuring >15:1 contrast for macOS Finder black icon labels -->
+  <rect x="0" y="0" width="600" height="380" fill="#F7F8F9" />
+
+  <!-- Compact dark graphite #1F2328 top brand header band -->
+  <rect x="0" y="0" width="600" height="78" fill="#1F2328" />
+  <line x1="0" y1="78" x2="600" y2="78" stroke="#D0D7DE" stroke-width="1" />
+
+  <!-- Top centered restrained branding -->
+  <text x="300" y="37" text-anchor="middle" class="title">SilicoKit</text>
+  <text x="300" y="59" text-anchor="middle" class="subtitle">Local Scientific Workbench</text>
+
+  <!-- Subtle white drop-zone frames around icon positions (165, 195) and (435, 195) -->
+  <rect x="101" y="131" width="128" height="128" rx="20" ry="20" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1" />
+  <rect x="371" y="131" width="128" height="128" rx="20" ry="20" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1" />
+
+  <!-- Subtle restrained arrow pointing from SilicoKit.app to Applications -->
+  <g fill="none" stroke="#6E7781" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="268" y1="195" x2="332" y2="195" />
+    <polyline points="322,186 333,195 322,204" />
+  </g>
+
+  <!-- Bottom centered installation caption -->
+  <text x="300" y="346" text-anchor="middle" class="caption">Drag SilicoKit to Applications to install.</text>
+</svg>

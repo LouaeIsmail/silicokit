@@ -1,0 +1,6 @@
+id,smiles,class_note
+caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O,Methylxanthine reference
+aspirin,CC(=O)Oc1ccccc1C(=O)O,Salicylate reference
+ibuprofen,CC(C)Cc1ccc(C(C)C(=O)O)cc1,Propionic acid reference
+acetaminophen,CC(=O)Nc1ccc(O)cc1,Para-aminophenol reference
+panobinostat,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,HDAC inhibitor (CellGemma Tahoe reference compound)
